@@ -75,6 +75,7 @@ let
 
       cargoHash = versionData.cargoHash;
       doCheck = false;
+      env = toolboxLib.rustLinkerEnv pkgs;
 
       meta = mkMeta;
     };

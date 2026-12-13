@@ -101,6 +101,12 @@ code in this directory is authoritative where they differ.
     vendor a lockfile pass `cargoLock` through `extraArgs`.
   - `extraArgs` is an attrset or a function `{ version, versionData, rust } -> attrset`.
     It is merged last.
+    Its `env` is merged with, not substituted for, `rustLinkerEnv pkgs`.
+- `rustLinkerEnv pkgs -> attrset`: `{ RUSTFLAGS = "-C linker-features=-lld"; }` on
+  `x86_64-unknown-linux-gnu`, else `{}`. Since Rust 1.90 rustc links that target with
+  its bundled rust-lld, which bypasses nixpkgs' ld-wrapper and leaves RUNPATH empty.
+  Hand-rolled `makeRustPlatform` builders (`packages/delta`, `packages/tuicr`) set
+  `env = toolboxLib.rustLinkerEnv pkgs;` themselves.
 
 ### `go-package.nix`
 

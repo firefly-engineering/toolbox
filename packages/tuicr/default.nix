@@ -30,6 +30,7 @@ let
         hash = versionData.sha256;
       };
       cargoHash = versionData.cargoHash;
+      env = toolboxLib.rustLinkerEnv pkgs;
 
       # git2 is built with default-features = false and libgit2-sys vendors its
       # own libgit2, so there is nothing to find via pkg-config on Darwin. The

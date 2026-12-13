@@ -30,7 +30,19 @@
 # `extraArgs`.
 { lib }:
 
-{
+rec {
+  # rustLinkerEnv pkgs -> attrset to merge into a Rust derivation's `env`.
+  #
+  # Since Rust 1.90, rustc links x86_64-unknown-linux-gnu with its bundled
+  # rust-lld, which bypasses nixpkgs' ld-wrapper and so ships binaries with
+  # an empty RUNPATH: anything linking a library beyond glibc fails to start.
+  # Opting out restores the wrapper. Every Rust derivation built on toolbox
+  # rust must carry this (lib/rust-package.nix, packages/delta, packages/tuicr).
+  rustLinkerEnv = pkgs:
+    lib.optionalAttrs (pkgs.stdenv.hostPlatform.config == "x86_64-unknown-linux-gnu") {
+      RUSTFLAGS = "-C linker-features=-lld";
+    };
+
   # buildRustPackage { pkgs; toolbox; pname; owner; repo; ... }
   #   -> version: versionData: derivation
   #
@@ -86,5 +98,7 @@
       # extraArgs instead.
       // lib.optionalAttrs (versionData ? cargoHash) { cargoHash = versionData.cargoHash; }
       // resolvedExtra
+      # Merged, not replaced, so a package's own `env` keeps the linker fix.
+      // { env = rustLinkerEnv pkgs // (resolvedExtra.env or { }); }
     );
 }

@@ -335,6 +335,11 @@ carries one. A package vendoring a lockfile instead has no `cargoHash` in its
 
 `buildGoPackage` always reads `versionData.vendorHash`.
 
+A builder that calls `pkgs.makeRustPlatform` on toolbox rust itself, instead of
+going through `buildRustPackage`, must set `env = toolboxLib.rustLinkerEnv pkgs;`.
+Without it, x86_64-linux binaries link with rust-lld and get an empty RUNPATH
+(see `packages/delta`, `packages/tuicr`).
+
 ### When *not* to use them
 
 Packages whose build is not "fetch a tagged GitHub tag and compile it" stay on
