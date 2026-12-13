@@ -1,0 +1,8 @@
+{
+  "_meta": { "default": "4.5.0", "releases": "https://github.com/leanprover/elan/releases" },
+  "4.5.0": {
+    "sha256": "sha256-NlFy+Xjabi9MTN7EMQKYf8dqLj2nLajv0+kMXY0sraI=",
+    "cargoHash": "sha256-/x4giXlTCQg4gRZAMyfdQq+pcHmeBW5qq3gk//jwRXk=",
+    "rust": "1.98.1"
+  }
+}
