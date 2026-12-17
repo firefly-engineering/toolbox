@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "default": "4.33.1",
+    "releases": "https://github.com/leanprover-community/mathlib4/tags"
+  },
+  "4.33.1": {
+    "sha256": "sha256-6crFyeOgvmuWukZJAXbMiK+Ust04V554W38eIDWySTI=",
+    "lean": "4.33.1",
+    "leanDeps": {
+      "LeanSearchClient": {
+        "owner": "leanprover-community",
+        "repo": "LeanSearchClient",
+        "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "sha256": "sha256-3/60K6ADnAhI0RxnCZSKQKLiaByTI/cV3lUbJND7noE="
+      },
+      "Qq": {
+        "owner": "leanprover-community",
+        "repo": "quote4",
+        "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "sha256": "sha256-gQ//zSdkl+70c3KI7gbXJjupxMXgL0GKkxg8llTV+c8="
+      },
+      "Cli": {
+        "owner": "leanprover",
+        "repo": "lean4-cli",
+        "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "sha256": "sha256-PVR9oekcGtx39GPyjN0sLHHAeeWpPGciOLzKNX5DelY="
+      },
+      "plausible": {
+        "owner": "leanprover-community",
+        "repo": "plausible",
+        "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "sha256": "sha256-BE/kaFjz8mdUFodEQo35jgCjEoZPD6ipdJqAm5v/VBo="
+      },
+      "importGraph": {
+        "owner": "leanprover-community",
+        "repo": "import-graph",
+        "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "sha256": "sha256-3rjLQXQX0mlAbr68zGC4pL9mrqJ7GFVaeJ8HJ2oM3pE="
+      },
+      "aesop": {
+        "owner": "leanprover-community",
+        "repo": "aesop",
+        "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "sha256": "sha256-YUSi36vqNdVrRw1u41ZJUE6XrDhsjQe45AStNKjCmbY="
+      },
+      "batteries": {
+        "owner": "leanprover-community",
+        "repo": "batteries",
+        "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "sha256": "sha256-71DddBZmdR4wIdeSm9obApnqp0FgDPhqDsC3x/n9bVs="
+      },
+      "proofwidgets": {
+        "owner": "leanprover-community",
+        "repo": "ProofWidgets4",
+        "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "sha256": "sha256-qbwEVOe57jNl9qulSi0tt9snSZbqVBLoeVsTXG2IvFs=",
+        "npmDepsHash": "sha256-z3LCBPmowLlkn5w/z72J1l8WnY60F8I7r48HMM/Lnns="
+      }
+    }
+  }
+}
