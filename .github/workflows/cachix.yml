@@ -79,4 +79,13 @@ jobs:
             --cachix-cache firefly-toolbox \
             --impure \
             --override-input devenv-root "file+file://$PWD/.devenv-root" \
-            --flake ".#devShells.${{ matrix.system }}"
+            --flake ".#devShells.${{ matrix.system }}.default"
+
+          # The canned shells are plain mkShell, whose own derivation refuses
+          # to build; what consumers build is their inputDerivation.
+          for kind in base go python rust typescript; do
+            nix run --inputs-from . nixpkgs#nix-fast-build -- \
+              --skip-cached --no-nom --no-link \
+              --cachix-cache firefly-toolbox \
+              --flake ".#devShells.${{ matrix.system }}.$kind.inputDerivation"
+          done
