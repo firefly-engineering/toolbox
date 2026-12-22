@@ -3,7 +3,9 @@
 
   nixConfig = {
     extra-substituters = [ "https://firefly-toolbox.cachix.org" ];
-    extra-trusted-public-keys = [ "firefly-toolbox.cachix.org-1:4RgCoc0+CS7QhRarG109VmWlnlYi+rQ5JYrCsRP5aK8=" ];
+    extra-trusted-public-keys = [
+      "firefly-toolbox.cachix.org-1:4RgCoc0+CS7QhRarG109VmWlnlYi+rQ5JYrCsRP5aK8="
+    ];
   };
 
   inputs = {
@@ -94,10 +96,7 @@
     in
     {
       # Teller-compatible overlay for registry composition
-      overlays.default = teller.lib.mkRegistryOverlay (
-        final: prev:
-        self.registry.${prev.stdenv.system}
-      );
+      overlays.default = teller.lib.mkRegistryOverlay (final: prev: self.registry.${prev.stdenv.system});
 
       # Full versioned registry (turnkey-compatible)
       registry = forAllSystems (
@@ -111,7 +110,15 @@
           };
           packageDirs = lib.filterAttrs (n: v: v == "directory") (builtins.readDir ./packages);
           toolbox = builtins.mapAttrs (
-            name: _: import ./packages/${name} { inherit pkgs lib toolbox toolboxLib; }
+            name: _:
+            import ./packages/${name} {
+              inherit
+                pkgs
+                lib
+                toolbox
+                toolboxLib
+                ;
+            }
           ) packageDirs;
         in
         toolbox
@@ -138,16 +145,13 @@
       # registry. Do not reach for `--all-systems` here: that asks the runner
       # to build the other systems' check derivations, which fails on platform
       # mismatch.
-      checks = forAllSystems (
-        system:
-        {
-          registry = (toolboxLibFor system).checkRegistry {
-            pkgs = nixpkgs.legacyPackages.${system};
-            inherit systemRegistries;
-            packagesDir = ./packages;
-          };
-        }
-      );
+      checks = forAllSystems (system: {
+        registry = (toolboxLibFor system).checkRegistry {
+          pkgs = nixpkgs.legacyPackages.${system};
+          inherit systemRegistries;
+          packagesDir = ./packages;
+        };
+      });
 
       # The registry serialised for the docs generator: `nix eval .#manifest --json`.
       # Spans every advertised system, because platform availability is decided
@@ -176,7 +180,13 @@
         };
       };
 
-      # Development shell via devenv (activated by direnv)
+      # `default` is this repo's own shell, via devenv (activated by direnv).
+      #
+      # The others are canned shells, one per kind of project, meant to be
+      # referenced from outside (`github:firefly-engineering/toolbox#go`) by a
+      # project with no flake of its own. They are plain mkShell, with no devenv
+      # root, so `inputDerivation` builds anywhere and the closure is usable
+      # read-only.
       devShells = forAllSystems (
         system:
         let
@@ -186,8 +196,42 @@
           vcs-toolchain = reg.vcs-toolchain.versions.${reg.vcs-toolchain.default};
           just = reg.just.versions.${reg.just.default};
           nix = reg.nix.versions.${reg.nix.default};
+
+          # What any project needs, and nothing for a language: VCS, just, and
+          # the shell utilities a build script expects.
+          basePackages = [
+            vcs-toolchain
+            just
+            pkgs.bashInteractive
+            pkgs.coreutils
+            pkgs.findutils
+            pkgs.diffutils
+            pkgs.gnugrep
+            pkgs.gnused
+            pkgs.gawk
+            pkgs.gnutar
+            pkgs.gzip
+            pkgs.xz
+            pkgs.unzip
+            pkgs.which
+            pkgs.gnumake
+            pkgs.curl
+            pkgs.jq
+          ];
+
+          canned =
+            toolchains:
+            pkgs.mkShell {
+              packages = map (t: reg.${t}.versions.${reg.${t}.default}) toolchains ++ basePackages;
+            };
         in
         {
+          base = canned [ ];
+          go = canned [ "go-toolchain" ];
+          python = canned [ "python-toolchain" ];
+          rust = canned [ "rust-toolchain" ];
+          typescript = canned [ "js-toolchain" ];
+
           default = devenv.lib.mkShell {
             inherit inputs pkgs;
             modules = [
@@ -198,7 +242,12 @@
                   in
                   pkgs.lib.mkIf (devenvRootFileContent != "") devenvRootFileContent;
 
-                packages = [ beadwork vcs-toolchain just nix ];
+                packages = [
+                  beadwork
+                  vcs-toolchain
+                  just
+                  nix
+                ];
 
                 languages.nix.enable = true;
                 languages.python.enable = true;

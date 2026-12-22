@@ -93,6 +93,24 @@ in {
 
 A misspelt name fails the home-manager build: its `source` does not exist. In a project, ask Claude to enable an agent, or run the skill's script directly: `subagent-catalog enable <name>` copies the packaged definition into `<project>/.claude/agents/`. See [`packages/voltagent-subagents/EGM.md`](packages/voltagent-subagents/EGM.md).
 
+### Canned dev shells
+
+A project with no flake of its own can enter a general-purpose shell for its kind. These shells are meant to be referenced from outside:
+
+```bash
+nix develop github:firefly-engineering/toolbox#go
+```
+
+| Shell | Holds |
+|---|---|
+| `base` | `vcs-toolchain` (git, jj, gh, …), `just`, and common shell utilities (coreutils, findutils, diffutils, grep, sed, awk, tar, gzip, xz, unzip, which, make, curl, jq) |
+| `go` | `base` + `go-toolchain` (go, gopls, golangci-lint, gotestsum, go-licenses) |
+| `python` | `base` + `python-toolchain` (python, uv, ruff, pytest, ty) |
+| `rust` | `base` + `rust-toolchain` (rustc, cargo, rust-analyzer, cargo-edit) |
+| `typescript` | `base` + `js-toolchain` (node, pnpm, bun, biome) |
+
+Each toolchain is at its default version; a project that needs a specific version pins its own. The shells are plain `mkShell`: their `inputDerivation` builds with no dependence on the caller's directory. This repo's own `default` shell is separate (devenv).
+
 ## Platforms
 
 The registry is published for:
