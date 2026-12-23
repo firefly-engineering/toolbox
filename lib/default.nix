@@ -253,3 +253,6 @@ in
 // import ./manifest.nix { inherit lib; }
 # Registry-wide invariant check, reachable as toolboxLib.checkRegistry.
 // import ./check-registry.nix { inherit lib availableVersions; }
+# Devshell CA-variable bridges and their check, reachable as
+# toolboxLib.sslCertBridge and toolboxLib.checkSslCertBridge.
+// import ./ssl-cert-bridge.nix { inherit lib; }

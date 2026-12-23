@@ -111,6 +111,8 @@ nix develop github:firefly-engineering/toolbox#go
 
 Each toolchain is at its default version; a project that needs a specific version pins its own. The shells are plain `mkShell`: their `inputDerivation` builds with no dependence on the caller's directory. This repo's own `default` shell is separate (devenv).
 
+The shells follow `SSL_CERT_FILE`, so they work behind a TLS-intercepting proxy that announces its CA through it. On macOS, `cargo` and `pip` ignore that variable, so there the shells put wrappers for them first on `PATH`; on Linux both already follow it. A wrapper sets the tool's own variable (`CARGO_HTTP_CAINFO`, `REQUESTS_CA_BUNDLE`) from `SSL_CERT_FILE` each time the tool runs. If the caller already set that variable, the wrapper leaves it alone. The wrappers are on `PATH`, not in a shell hook, so they also work when a tool runs from the shell's closure without entering the shell. Go 1.27 and later honours `SSL_CERT_FILE` on macOS by itself. This covers the `go` command and any program whose module declares `go 1.27` or later. `python -m pip` bypasses the wrapper, as does a `pip` inside a virtualenv.
+
 ## Platforms
 
 The registry is published for:

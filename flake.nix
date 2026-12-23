@@ -80,6 +80,38 @@
         hostPlatform = nixpkgs.legacyPackages.${system}.stdenv.hostPlatform;
       }) systems;
 
+      # A canned shell's view of a toolchain at its default version: the
+      # toolchain, preceded on PATH by wrappers for the tools in it that ignore
+      # SSL_CERT_FILE. Each bridged tool was measured failing behind a
+      # TLS-intercepting proxy (toolbox#10), on darwin only: on Linux cargo and
+      # pip already follow SSL_CERT_FILE, as do uv, curl, git, node and
+      # cargo-upgrade everywhere, so they get no wrapper.
+      shellToolchain =
+        system: name:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          reg = self.registry.${system};
+          package = reg.${name}.versions.${reg.${name}.default};
+          bridges = {
+            rust-toolchain = {
+              var = "CARGO_HTTP_CAINFO";
+              executables = [ "cargo" ];
+            };
+            python-toolchain = {
+              var = "REQUESTS_CA_BUNDLE";
+              executables = [
+                "pip"
+                "pip3"
+                "pip3.*"
+              ];
+            };
+          };
+        in
+        pkgs.lib.optional (pkgs.stdenv.hostPlatform.isDarwin && bridges ? ${name}) (
+          (toolboxLibFor system).sslCertBridge ({ inherit pkgs package; } // bridges.${name})
+        )
+        ++ [ package ];
+
       # Both flake package outputs come from one place in lib, so the naming
       # contract (version dots to underscores, bare name means the default
       # version) has a single owner.
@@ -150,6 +182,14 @@
           pkgs = nixpkgs.legacyPackages.${system};
           inherit systemRegistries;
           packagesDir = ./packages;
+        };
+        ssl-cert-bridge = (toolboxLibFor system).checkSslCertBridge {
+          pkgs = nixpkgs.legacyPackages.${system};
+          path = nixpkgs.lib.concatMap (shellToolchain system) [
+            "rust-toolchain"
+            "python-toolchain"
+            "go-toolchain"
+          ];
         };
       });
 
@@ -222,7 +262,7 @@
           canned =
             toolchains:
             pkgs.mkShell {
-              packages = map (t: reg.${t}.versions.${reg.${t}.default}) toolchains ++ basePackages;
+              packages = pkgs.lib.concatMap (shellToolchain system) toolchains ++ basePackages;
             };
         in
         {
