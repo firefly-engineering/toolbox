@@ -183,6 +183,14 @@
           inherit systemRegistries;
           packagesDir = ./packages;
         };
+      });
+
+      # Checks that build real toolchains, so they would turn the seconds-long
+      # `nix flake check` into minutes. cachix.yml builds them, next to the
+      # toolchains it already builds:
+      #
+      #   nix build .#integrationChecks.<system>.ssl-cert-bridge
+      integrationChecks = forAllSystems (system: {
         ssl-cert-bridge = (toolboxLibFor system).checkSslCertBridge {
           pkgs = nixpkgs.legacyPackages.${system};
           path = nixpkgs.lib.concatMap (shellToolchain system) [

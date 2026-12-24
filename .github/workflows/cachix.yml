@@ -89,3 +89,11 @@ jobs:
               --cachix-cache firefly-toolbox \
               --flake ".#devShells.${{ matrix.system }}.$kind.inputDerivation"
           done
+
+          # Integration checks build the toolchains above, so they run here
+          # rather than in check.yml's `nix flake check`. --skip-cached also
+          # skips a check whose inputs have not changed since it last passed.
+          nix run --inputs-from . nixpkgs#nix-fast-build -- \
+            --skip-cached --no-nom --no-link \
+            --cachix-cache firefly-toolbox \
+            --flake ".#integrationChecks.${{ matrix.system }}"

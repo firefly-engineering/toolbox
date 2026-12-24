@@ -758,6 +758,9 @@ After making changes:
    system.
 
 2. `nix build .#<pkg>` — default version builds (`.#<pkg>.<version>` for a specific one)
+   Changed a toolchain or the canned devshells? Also build
+   `.#integrationChecks.<system>.ssl-cert-bridge`. It builds real toolchains, so it
+   runs in cachix.yml, not in `nix flake check`.
 3. Verify binary output with `./result/bin/<binary> --version` or similar
 4. **Refactoring a builder?** Compare derivation paths before and after — a
    behaviour-preserving change must not move a single one:
