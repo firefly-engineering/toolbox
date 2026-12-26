@@ -11,7 +11,7 @@ Packages Caveman's standalone gateway: a base-URL-swap reverse proxy for LLM tra
 - Siblings: [caveman-mcp](../caveman-mcp/EGM.md) (shared `ccr.db`), [caveman-skills](../caveman-skills/EGM.md) (skills, separate `v<version>` tags).
 
 ## Invariants
-- Each version entry carries `<system>.sha256` for all four systems.
+- Each version entry carries `<system>.sha256` for all three systems.
 - Same `bin-v<version>` release as caveman-mcp; bump the two together.
 - `patchelf = false`: static Go binary.
 

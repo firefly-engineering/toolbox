@@ -4,7 +4,6 @@ let
   targetTriple = {
     "x86_64-linux"   = "x86_64-unknown-linux-gnu";
     "aarch64-linux"  = "aarch64-unknown-linux-gnu";
-    "x86_64-darwin"  = "x86_64-apple-darwin";
     "aarch64-darwin" = "aarch64-apple-darwin";
   }.${pkgs.stdenv.hostPlatform.system}
     or (throw "Unsupported system: ${pkgs.stdenv.hostPlatform.system}");
@@ -47,7 +46,6 @@ let
           platforms = [
             "x86_64-linux"
             "aarch64-linux"
-            "x86_64-darwin"
             "aarch64-darwin"
           ];
         };

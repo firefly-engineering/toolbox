@@ -10,7 +10,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 - Registry entry `toolbox.python`: `versions` = 3.13.12, 3.13.14, 3.13.15; `default` = `3.13.15`.
 - Asset URL: `https://github.com/astral-sh/python-build-standalone/releases/download/${release}/cpython-${version}+${release}-${targetTriple}-install_only_stripped.tar.gz`.
 - Installs the unpacked tree (`bin/python3`, `lib/`, ...) into `$out`.
-- Platforms: x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
+- Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
 
 ## Invariants
 
@@ -32,4 +32,4 @@ printf '%s' "$PWD" > .devenv-root
 nix flake check --impure --override-input devenv-root "file+file://$PWD/.devenv-root"
 ```
 
-The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin; x86_64-darwin entries in platform tables are carried but not built.
+The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin.

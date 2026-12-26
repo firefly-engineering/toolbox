@@ -15,7 +15,6 @@
 let
   inherit (pkgs.stdenv.hostPlatform) system isLinux;
 
-  # No Intel macOS build upstream.
   platforms = {
     "x86_64-linux" = "linux-x86_64";
     "aarch64-linux" = "linux-arm64";

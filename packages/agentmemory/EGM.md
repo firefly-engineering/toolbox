@@ -7,7 +7,7 @@ Packages agentmemory (persistent memory CLI and MCP server for AI coding agents,
 - `default.nix`: `toolboxLib.buildPackage { name = "agentmemory"; builders.default = ...; }` returning `{ versions; default; }` plus the `toolbox` stamp (`kind = "package"`).
 - Versions: `0.9.27` (`_meta.default`).
 - Installs `$out/bin/agentmemory` (`meta.mainProgram`); node_modules under `$out/lib/node_modules/@agentmemory/agentmemory`.
-- `meta.platforms`: x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
+- `meta.platforms`: x86_64-linux, aarch64-linux, aarch64-darwin.
 - `package-lock-0.9.27.json`: vendored lockfile, copied to `package-lock.json` in `postPatch` (seen by both `fetchNpmDeps` and the build).
 - No toolbox cross-package deps; pulls nixpkgs `claude-code` (unfree, allowed only for that package via a scoped `allowUnfreePredicate`). It comes from a second nixpkgs instance, `import pkgs.path { system; config.allowUnfreePredicate = ...; }`, so caller overlays and config do not reach it.
 

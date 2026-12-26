@@ -4,21 +4,18 @@
     "release": "20260901",
     "x86_64-linux": { "sha256": "sha256-imiaB3M3vqbRxLwLffHVL8qij19n5Q34v0F8Hj+diHQ=" },
     "aarch64-linux": { "sha256": "sha256-Ac4M6Rif6urTKYq/ENTv6ZjFWkibPV04yk+D3afnl34=" },
-    "x86_64-darwin": { "sha256": "sha256-9xKpFDyKXSSEOOx5IaC0jVSLyk8TN9M8aQ0owtBQQTc=" },
     "aarch64-darwin": { "sha256": "sha256-05BL1qByJG4Hqgva3umhToBSHkKpQ8CEgFn+sWooFtw=" }
   },
   "3.13.14": {
     "release": "20260623",
     "x86_64-linux": { "sha256": "sha256-RZ7XmWeswge+8v9RJNrDXXTVEIUo43sVOV0U4pIvLJI=" },
     "aarch64-linux": { "sha256": "sha256-6THXo5P1SQJQP4dFzrNUIOfdUKBn545fRccUBPehWzA=" },
-    "x86_64-darwin": { "sha256": "sha256-/b5xmPsy8kq5nGfLaMsmVhXgu2y2WG/8y2Ke+cqGhCA=" },
     "aarch64-darwin": { "sha256": "sha256-eVpa7rBQ8AqooiFNd5utnxuRE+22kjMXqAwEKhGgh9c=" }
   },
   "3.13.12": {
     "release": "20260310",
     "x86_64-linux": { "sha256": "sha256-kErcm8Q3HAGyD351oZsQ8H+1d4ib4CvyH39Ekim5dhE=" },
     "aarch64-linux": { "sha256": "sha256-DrwASRITGLXegLiH0iq67VXdMCAU9zzWgRyZgag9lg4=" },
-    "x86_64-darwin": { "sha256": "sha256-xjpfdhuyEhkZceZ0bQiq0NBSdU32HA508Hdsr0zoN8g=" },
     "aarch64-darwin": { "sha256": "sha256-IfQZQu2jxUy9jxO9KLNsSWxYvxiVwWn6x/O8xqVAef0=" }
   }
 }

@@ -10,11 +10,11 @@ Packages [treefmt](https://github.com/numtide/treefmt), the multi-formatter runn
 - `data.json`: version `2.5.0` (`_meta.default`).
 - Output: `bin/treefmt`.
 - Asset URL: `https://github.com/numtide/treefmt/releases/download/v<version>/treefmt_<version>_<os>_<arch>.tar.gz`; a flat archive (`sourceRoot = "."`).
-- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin` (from the `platforms` table; any other system throws and is filtered out by `availableVersions`).
+- Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (from the `platforms` table; any other system throws and is filtered out by `availableVersions`).
 
 ## Invariants
 
-- Each version entry needs `<system>.sha256` for all four systems: the raw-file hash of the release asset (`fetchurl`, so prefetch without `--unpack`).
+- Each version entry needs `<system>.sha256` for all three systems: the raw-file hash of the release asset (`fetchurl`, so prefetch without `--unpack`).
 - `patchelf = false`: statically linked Go binary.
 
 ## Side Effects

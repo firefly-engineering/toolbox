@@ -12,7 +12,6 @@ let
     platforms = {
       "x86_64-linux" = "linux-amd64.tar.gz";
       "aarch64-linux" = "linux-arm64.tar.gz";
-      "x86_64-darwin" = "darwin-amd64.zip";
       "aarch64-darwin" = "darwin-arm64.zip";
     };
     url = { version, platform }:

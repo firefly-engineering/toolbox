@@ -12,7 +12,7 @@ Packages the official Rust toolchain from `static.rust-lang.org` prebuilt dist t
 - `passthru.targetPlatforms = lib.platforms.all`, `passthru.badTargetPlatforms = [ ]`: lets it serve as `rustc` for `pkgs.makeRustPlatform`.
 - `passthru.rustSrc`: a separate `rust-src-<version>` derivation with the std sources at `lib/rustlib/src/rust/library`, for `RUST_SRC_PATH`. It is passthru, so it does not change the toolchain derivation.
 - Consumers: `toolbox.rust.versions.<rust>` from `toolboxLib.buildRustPackage` ([beads-rust](../beads-rust/EGM.md), [cargo-edit](../cargo-edit/EGM.md), [jj](../jj/EGM.md), [jj-hunk](../jj-hunk/EGM.md), [jrsonnet](../jrsonnet/EGM.md), [mdbook-admonish](../mdbook-admonish/EGM.md), [mdbook-footnote](../mdbook-footnote/EGM.md), [mdbook-graphviz](../mdbook-graphviz/EGM.md), [mdbook-mermaid](../mdbook-mermaid/EGM.md), [nil](../nil/EGM.md), [qmk_hid](../qmk_hid/EGM.md), [reindeer](../reindeer/EGM.md), [vitaly](../vitaly/EGM.md)), [delta](../delta/EGM.md)'s source fallback, [tuicr](../tuicr/EGM.md)'s `source` builder, and the [rust-toolchain](../rust-toolchain/EGM.md) toolchain.
-- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin`; any other system throws.
+- Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`; any other system throws.
 
 ## Invariants
 

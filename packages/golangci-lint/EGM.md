@@ -7,12 +7,12 @@ Packages [golangci-lint](https://golangci-lint.run/), the Go linters runner, fro
 - `default.nix`: `builders.default = toolboxLib.buildPrebuiltBinary { pname = "golangci-lint"; ... }`, passed to `toolboxLib.buildPackage`.
 - URL: `https://github.com/golangci/golangci-lint/releases/download/v<version>/golangci-lint-<version>-<os>-<arch>.tar.gz`; `sourceRoot = "golangci-lint-<version>-<os>-<arch>"`.
 - Installs `$out/bin/golangci-lint`. No `meta.mainProgram`.
-- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin`.
+- Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
 - `data.json`: versions `2.15.0` (default), `2.12.2`, `2.11.3`.
 - No cross-package dependencies. Consumed by [go-toolchain](../go-toolchain/EGM.md).
 
 ## Invariants
-- Each version entry carries `<system>.sha256` for all four systems (raw-archive `fetchurl` hash).
+- Each version entry carries `<system>.sha256` for all three systems (raw-archive `fetchurl` hash).
 - Version keys have no `v` prefix; the URL adds it to the tag.
 - The prebuilt binary embeds its own Go; it does not use the toolbox `go`.
 

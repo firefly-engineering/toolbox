@@ -11,7 +11,7 @@ Packages Caveman's MCP server (stdio): `caveman_retrieve` plus compress, stats a
 - Registered in Claude Code as server `caveman` (tools `mcp__caveman__*`).
 
 ## Invariants
-- Each version entry carries `<system>.sha256` for all four systems.
+- Each version entry carries `<system>.sha256` for all three systems.
 - Pinned to the same `bin-v<version>` release as caveman-proxy: both read and write the same `ccr.db`, so bump them together.
 - `patchelf = false`: static Go binary.
 

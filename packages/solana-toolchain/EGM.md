@@ -14,7 +14,7 @@ It is a hand-written `symlinkJoin`, not `buildToolchain`: the wrapped `cargo-bui
 - Output `bin/`: everything from `solana-cli` (`solana`, `solana-keygen`, `solana-test-validator`, `agave-*`, ...), `anchor`, `rustup`, and the wrapped `cargo-build-sbf`.
 - `passthru.sbfSdk` (the assembled SDK, `solana-sbf-sdk-<version>`) and `passthru.platformTools`.
 - Cross-package deps: `toolbox.platform-tools.versions.<platform-tools>` ([platform-tools](../platform-tools/EGM.md)); `solana-cli`, `anchor`, `rustup` come from nixpkgs, unpinned by toolbox.
-- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin`.
+- Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
 
 ## Invariants
 

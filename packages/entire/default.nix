@@ -7,7 +7,6 @@ let
     platforms = {
       "x86_64-linux" = "linux_amd64.tar.gz";
       "aarch64-linux" = "linux_arm64.tar.gz";
-      "x86_64-darwin" = "darwin_amd64.tar.gz";
       "aarch64-darwin" = "darwin_arm64.tar.gz";
     };
     url = { version, platform }:
@@ -25,7 +24,7 @@ let
       homepage = "https://entire.io";
       license = licenses.mit;
       mainProgram = "entire";
-      platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+      platforms = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
     };
   };
 in

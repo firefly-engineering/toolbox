@@ -10,7 +10,6 @@ let
   asset = {
     "x86_64-linux" = "platform-tools-linux-x86_64.tar.bz2";
     "aarch64-linux" = "platform-tools-linux-aarch64.tar.bz2";
-    "x86_64-darwin" = "platform-tools-osx-x86_64.tar.bz2";
     "aarch64-darwin" = "platform-tools-osx-aarch64.tar.bz2";
   }.${pkgs.stdenv.hostPlatform.system}
     or (throw "platform-tools: unsupported system ${pkgs.stdenv.hostPlatform.system}");
@@ -68,7 +67,6 @@ let
           platforms = [
             "x86_64-linux"
             "aarch64-linux"
-            "x86_64-darwin"
             "aarch64-darwin"
           ];
         };

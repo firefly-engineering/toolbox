@@ -7,7 +7,6 @@ let
     platforms = {
       "x86_64-linux" = "linux-amd64";
       "aarch64-linux" = "linux-arm64";
-      "x86_64-darwin" = "darwin-amd64";
       "aarch64-darwin" = "darwin-arm64";
     };
     url = { version, platform }:
@@ -21,7 +20,6 @@ let
       platforms = [
         "x86_64-linux"
         "aarch64-linux"
-        "x86_64-darwin"
         "aarch64-darwin"
       ];
     };

@@ -7,7 +7,6 @@ let
     platforms = {
       "x86_64-linux" = "linux_amd64.tar.gz";
       "aarch64-linux" = "linux_arm64.tar.gz";
-      "x86_64-darwin" = "macOS_amd64.zip";
       "aarch64-darwin" = "macOS_arm64.zip";
     };
     url = { version, platform }:

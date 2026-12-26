@@ -11,7 +11,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 - Builder: custom `builders.default` returning `pkgs.symlinkJoin` over `toolbox.treefmt.versions.${versionData.treefmt}`.
 - Installs `bin/treefmt` wrapped (`makeBinaryWrapper`) with `nixfmt` on `PATH` and `--config-file <store treefmt.toml>`; config formats `*.nix` with `nixfmt`, `on-unmatched = "info"`.
 - Cross-package dependency: `toolbox.treefmt` (default pins treefmt 2.5.0).
-- Platforms: x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
+- Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
 
 ## Invariants
 
@@ -34,4 +34,4 @@ printf '%s' "$PWD" > .devenv-root
 nix flake check --impure --override-input devenv-root "file+file://$PWD/.devenv-root"
 ```
 
-The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin; x86_64-darwin entries in platform tables are carried but not built.
+The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin.

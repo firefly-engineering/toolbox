@@ -12,12 +12,12 @@ Packages [tuicr](https://github.com/agavra/tuicr), a code review TUI with vim ke
 - `data.json`: versions `0.27.0` (`_meta.default`), `0.26.0`, `0.25.0`, `0.21.0`, `0.20.0` use `builder = "source"` with rust `1.97.0`; `0.19.1` uses the prebuilt `default` builder.
 - Output: `bin/tuicr`.
 - Cross-package deps: `toolbox.rust.versions.<rust>` ([rust](../rust/EGM.md)) for the `source` builder. Consumed by [vcs-toolchain](../vcs-toolchain/EGM.md) and, through its `data.json`, by [tuicr-skills](../tuicr-skills/EGM.md).
-- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin`. Linux source builds add `pkg-config`, `libxkbcommon`, `wayland`, `libxcb` (arboard clipboard backends).
+- Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`. Linux source builds add `pkg-config`, `libxkbcommon`, `wayland`, `libxcb` (arboard clipboard backends).
 
 ## Invariants
 
 - `source` entries need `owner`, `repo`, `rev`, `sha256` (`--unpack` hash of that rev), `cargoHash` and `rust`.
-- `default` (prebuilt) entries need `<system>.sha256` for all four systems (raw `fetchurl` hash).
+- `default` (prebuilt) entries need `<system>.sha256` for all three systems (raw `fetchurl` hash).
 - Every entry must also carry `owner`/`repo`/`rev`/`sha256`, even the prebuilt `0.19.1`, because `tuicr-skills` builds a skill bundle from each version in this file.
 - Tests are not run (`doCheck = false`).
 

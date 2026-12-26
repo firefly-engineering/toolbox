@@ -10,7 +10,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 - Registry entry `toolbox.mdbook`: `versions` = 0.4.52, 0.5.2, 0.5.3; `default` = `0.5.3` (`_meta.default`).
 - Builder: `builders.default = toolboxLib.buildPrebuiltBinary { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/mdbook`.
-- Platforms: x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
+- Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
 - Asset URL: `https://github.com/rust-lang/mdBook/releases/download/v${version}/mdbook-v${version}-${platform}.tar.gz`.
 
 ## Invariants
@@ -33,4 +33,4 @@ printf '%s' "$PWD" > .devenv-root
 nix flake check --impure --override-input devenv-root "file+file://$PWD/.devenv-root"
 ```
 
-The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin; x86_64-darwin entries in platform tables are carried but not built.
+The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin.

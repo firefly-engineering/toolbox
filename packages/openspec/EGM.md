@@ -11,7 +11,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 - Builder: custom `builders.default` using `pkgs.buildNpmPackage` with `npmDeps = null`, `pnpmDeps = pkgs.fetchPnpmDeps { fetcherVersion = 4; ... }`, `npmConfigHook = pkgs.pnpmConfigHook`, `dontNpmPrune = true`.
 - Installs `bin/openspec` (`mainProgram`).
 - Cross-package dependency: `toolbox.pnpm.versions.${versionData.pnpm}` (default pins pnpm 11.17.0), not nixpkgs' pnpm.
-- Platforms: x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin. On x86_64-darwin its pnpm dependency throws (pnpm has no binary there); this is unreachable because the flake does not advertise x86_64-darwin.
+- Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
 
 ## Invariants
 
@@ -33,4 +33,4 @@ printf '%s' "$PWD" > .devenv-root
 nix flake check --impure --override-input devenv-root "file+file://$PWD/.devenv-root"
 ```
 
-The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin; x86_64-darwin entries in platform tables are carried but not built.
+The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin.

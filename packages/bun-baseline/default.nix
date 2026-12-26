@@ -10,7 +10,6 @@ let
     # other systems rather than throwing.
     platforms = {
       "x86_64-linux" = "linux-x64-baseline";
-      "x86_64-darwin" = "darwin-x64-baseline";
     };
     url = { version, platform }:
       "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-${platform}.zip";

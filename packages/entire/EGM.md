@@ -7,12 +7,12 @@ Packages the [Entire CLI](https://entire.io), which captures AI agent sessions a
 - `default.nix`: `builders.default = toolboxLib.buildPrebuiltBinary { pname = "entire"; ... }`, passed to `toolboxLib.buildPackage`.
 - URL: `https://github.com/entireio/cli/releases/download/v<version>/entire_<os>_<arch>.tar.gz`, flat archive (`sourceRoot = "."`). The platform strings carry the `.tar.gz` extension (`linux_amd64.tar.gz`, …), as in [gh](../gh/EGM.md) and [git-lfs](../git-lfs/EGM.md).
 - Installs `$out/bin/entire` and `$out/bin/git-remote-entire` (a git remote helper); `postInstall` installs bash, fish and zsh completions from `completions/`.
-- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin` (also stated in `meta.platforms`).
+- Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (also stated in `meta.platforms`).
 - `data.json`: versions `0.11.4` (default), `0.10.6`, `0.10.5`, `0.8.42`.
 - No cross-package dependencies.
 
 ## Invariants
-- Each version entry carries `<system>.sha256` for all four systems (raw-archive `fetchurl` hash).
+- Each version entry carries `<system>.sha256` for all three systems (raw-archive `fetchurl` hash).
 - Version keys have no `v` prefix; the URL adds it.
 - Release archives must keep shipping `completions/entire.{bash,fish,zsh}`, or `postInstall` fails.
 

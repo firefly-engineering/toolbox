@@ -10,12 +10,12 @@ Packages [rust-analyzer](https://rust-analyzer.github.io/), the Rust language se
 - `data.json`: versions are upstream date tags: `2026-07-06` (`_meta.default`), `2026-06-22`, `2026-04-27`, `2026-03-23`, `2026-03-09`.
 - Output: `bin/rust-analyzer`.
 - Asset URL: `https://github.com/rust-lang/rust-analyzer/releases/download/<version>/rust-analyzer-<rust-triple>.gz`; single binary, the `.gz` transport compression is auto-detected and decompressed by the helper.
-- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin` (from the `platforms` table; any other system throws and is filtered out by `availableVersions`).
+- Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (from the `platforms` table; any other system throws and is filtered out by `availableVersions`).
 - Consumed as a component by [rust-toolchain](../rust-toolchain/EGM.md).
 
 ## Invariants
 
-- Each version entry needs `<system>.sha256` for all four systems: the raw-file hash of the release asset (`fetchurl`, so prefetch without `--unpack`).
+- Each version entry needs `<system>.sha256` for all three systems: the raw-file hash of the release asset (`fetchurl`, so prefetch without `--unpack`).
 - Version keys must match the upstream date tag exactly (`YYYY-MM-DD`).
 - Linux binaries go through `autoPatchelfHook` (helper default `patchelf = true`).
 

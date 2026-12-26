@@ -10,7 +10,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 - Registry entry `toolbox.nodejs`: `versions` = 24.14.0, 24.18.0, 24.20.0, 25.9.0, 26.1.0; `default` = `24.20.0`.
 - Asset URL: `https://nodejs.org/dist/v${version}/node-v${version}-${platformKey}.tar.xz`.
 - Installs the tarball's `bin`, `lib`, `include`, `share` into `$out` (`bin/node`, `bin/npm`, `bin/npx`, ...).
-- Platforms: x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
+- Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
 
 ## Invariants
 
@@ -32,4 +32,4 @@ printf '%s' "$PWD" > .devenv-root
 nix flake check --impure --override-input devenv-root "file+file://$PWD/.devenv-root"
 ```
 
-The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin; x86_64-darwin entries in platform tables are carried but not built.
+The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin.

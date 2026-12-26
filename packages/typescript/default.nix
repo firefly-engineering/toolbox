@@ -58,7 +58,6 @@ let
         platform = {
           "x86_64-linux"   = "linux-x64";
           "aarch64-linux"  = "linux-arm64";
-          "x86_64-darwin"  = "darwin-x64";
           "aarch64-darwin" = "darwin-arm64";
         }.${system}
           or (throw "typescript ${version} (tsgo) has no binary for ${system}");
@@ -99,7 +98,6 @@ let
           platforms = [
             "x86_64-linux"
             "aarch64-linux"
-            "x86_64-darwin"
             "aarch64-darwin"
           ];
         };
@@ -120,7 +118,6 @@ let
         platform = {
           "x86_64-linux"   = "linux-x64";
           "aarch64-linux"  = "linux-arm64";
-          "x86_64-darwin"  = "darwin-x64";
           "aarch64-darwin" = "darwin-arm64";
         }.${system}
           or (throw "typescript ${version} has no binary for ${system}");
@@ -161,7 +158,6 @@ let
           platforms = [
             "x86_64-linux"
             "aarch64-linux"
-            "x86_64-darwin"
             "aarch64-darwin"
           ];
         };

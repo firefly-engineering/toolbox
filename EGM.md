@@ -10,7 +10,7 @@ The root holds two source files: `flake.nix` and `justfile`.
 
 - Inputs: `nix-pins` (owns `nixpkgs`), `devenv`, `devenv-root` (a `file+file:///dev/null` placeholder that callers override), `teller`, and `pyproject-nix` / `uv2nix` / `pyproject-build-systems` (used only by `buildUvApplication`).
 - `nixConfig` declares the `firefly-toolbox.cachix.org` substituter and its public key for downstream consumers.
-- Systems: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`. `x86_64-darwin` is absent on purpose, because nixpkgs 26.11 dropped it. Some package `data.json` files still carry `x86_64-darwin` hashes, but no flake output builds them.
+- Systems: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`. `x86_64-darwin` is absent on purpose, because nixpkgs 26.11 dropped it.
 - Outputs:
   - `registry.<system>.<pkg>`: the stamped `{ versions; default; toolbox; }` entry from `import ./packages/<pkg> { pkgs, lib, toolbox, toolboxLib }`, for every directory under `packages/`.
   - `legacyPackages.<system>.<pkg>.<version_attr | default>`: nested outputs (`nix build .#go.1_25_6`).

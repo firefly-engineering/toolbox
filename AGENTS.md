@@ -233,7 +233,6 @@ let
     platforms = {
       "x86_64-linux"   = "linux-amd64";
       "aarch64-linux"  = "linux-arm64";
-      "x86_64-darwin"  = "macos-amd64";
       "aarch64-darwin" = "macos-arm64";
     };
     url = { version, platform }:
@@ -254,7 +253,6 @@ The `data.json` for a prebuilt package nests the source hash **per system** (one
   "1.8.2": {
     "x86_64-linux":   { "sha256": "sha256-…" },
     "aarch64-linux":  { "sha256": "sha256-…" },
-    "x86_64-darwin":  { "sha256": "sha256-…" },
     "aarch64-darwin": { "sha256": "sha256-…" }
   }
 }

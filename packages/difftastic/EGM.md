@@ -7,12 +7,12 @@ Packages [difftastic](https://difftastic.wilfred.me.uk), a structural diff tool,
 - `default.nix`: `builders.default = toolboxLib.buildPrebuiltBinary { pname = "difftastic"; ... }`, passed to `toolboxLib.buildPackage`.
 - URL: `https://github.com/Wilfred/difftastic/releases/download/<version>/difft-<triple>.tar.gz`, flat archive (`sourceRoot = "."`).
 - Installs `$out/bin/difft` (`meta.mainProgram = "difft"`).
-- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin` (Rust target triples as asset strings).
+- Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (Rust target triples as asset strings).
 - `data.json`: versions `0.70.0` (default), `0.69.0`, `0.68.0`.
 - No cross-package dependencies.
 
 ## Invariants
-- Each version entry carries `<system>.sha256` for all four systems (`fetchurl` hash of the raw archive, no `--unpack`).
+- Each version entry carries `<system>.sha256` for all three systems (`fetchurl` hash of the raw archive, no `--unpack`).
 - Version keys and release tags have no `v` prefix.
 - `patchelf` is left at its default (`true`), so Linux binaries go through `autoPatchelfHook`.
 

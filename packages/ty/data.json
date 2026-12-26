@@ -6,13 +6,11 @@
   "0.0.86": {
     "x86_64-linux": { "sha256": "sha256-ACTvK/HpWlb8ptj5vkTUq/KO5EhgsFCVrSvDz/amx2c=" },
     "aarch64-linux": { "sha256": "sha256-xAxPTHLh5+KecdJ2W2BbNmOT+n5ilskD4LIesZJ7Wd4=" },
-    "x86_64-darwin": { "sha256": "sha256-a3kI3shin5wY/ox2/cwiSX/4I7FMNRY2rr5NVS0OH+k=" },
     "aarch64-darwin": { "sha256": "sha256-unglVNhVqmnObsj6WJj1JWqGA+uB810ZJ0NFdqQ0rk4=" }
   },
   "0.0.78": {
     "x86_64-linux": { "sha256": "sha256-nvnKpsMXcY3/QVbosnGUxgUr+5Rp1SgJroGJrQTHX5U=" },
     "aarch64-linux": { "sha256": "sha256-Kl+mKc7LW/lUFGzBdbRQuzLCHVQGrDS5ckcE8xcjL0Y=" },
-    "x86_64-darwin": { "sha256": "sha256-m6Rxsd1ccRy8+PV8UkjMzngyo4xes/5WUMQQj7RV64M=" },
     "aarch64-darwin": { "sha256": "sha256-eTy5M96uQX1r79LH+VRUtitChxd2bgOhQDJQSCetOYo=" }
   },
   "0.0.69": {
@@ -21,9 +19,6 @@
     },
     "aarch64-linux": {
       "sha256": "sha256-wsMCoGMCNblUcQhxkEDKL6S/W/WtYJ2Y5onbioFFucg="
-    },
-    "x86_64-darwin": {
-      "sha256": "sha256-4dxKdwJIqYrIQpeauJkvd4sTqKHpjwLUuX3E2b3OdSg="
     },
     "aarch64-darwin": {
       "sha256": "sha256-nLO6DjOtePAZnoP69zw30ECX9AJuutwJAIKheR3F77s="
@@ -36,9 +31,6 @@
     "aarch64-linux": {
       "sha256": "sha256-Yty4K/wQvFOOt81F36mm+dn27snwVIC9pjsm3svZSP0="
     },
-    "x86_64-darwin": {
-      "sha256": "sha256-a7CbKUGtppL9rylYg5BKWaZSu0ngaPuV4EUjA55BIGU="
-    },
     "aarch64-darwin": {
       "sha256": "sha256-6rGMvuwpjZtZo3TTtJteF4JxGBGaCkPUfyXrhHyTs5A="
     }
@@ -50,9 +42,6 @@
     "aarch64-linux": {
       "sha256": "sha256-buNsgg0O7HpTCYGq8lbo6gplsqKLpFU34oPavBEkTVM="
     },
-    "x86_64-darwin": {
-      "sha256": "sha256-hQon1eQzJ0lElwiFTTrExXS6ca49AnQojfhzlm36hjg="
-    },
     "aarch64-darwin": {
       "sha256": "sha256-Mqu14HC74BEHgT783lVA0QMzGt9oxQhx0GZcPi0vocg="
     }
@@ -63,9 +52,6 @@
     },
     "aarch64-linux": {
       "sha256": "sha256-x9Hf4eSn/attENM98Q+4bL0WctSBEPkVHmfBOaJzcfM="
-    },
-    "x86_64-darwin": {
-      "sha256": "sha256-kFqG4yQRDOl+pmCDcBPWfjQlNztJffiFE8AMUqLqT6o="
     },
     "aarch64-darwin": {
       "sha256": "sha256-qrxGwwHr9V3VxHKXY28lScY1+6GweJwBwsuqvpLsKjU="

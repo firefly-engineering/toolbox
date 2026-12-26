@@ -23,7 +23,7 @@ Add a package called `$0` at version `$1` (if provided; otherwise discover the l
 
 - Find the upstream repository and releases page
 - Check what release assets exist: prebuilt binaries per platform? source tarballs only?
-- Determine which platforms have prebuilt binaries (x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin)
+- Determine which platforms have prebuilt binaries (x86_64-linux, aarch64-linux, aarch64-darwin)
 - Check the build system for source builds (Go → buildGoModule, Rust → buildRustPackage, C/Make → stdenv.mkDerivation)
 
 ### 2. Choose the builder strategy

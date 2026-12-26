@@ -7,7 +7,6 @@ let
     platforms = {
       "x86_64-linux" = "solc-static-linux";
       "aarch64-linux" = "solc-static-linux-arm";
-      "x86_64-darwin" = "solc-macos";
       "aarch64-darwin" = "solc-macos";
     };
     url = { version, platform }:
@@ -21,7 +20,6 @@ let
       platforms = [
         "x86_64-linux"
         "aarch64-linux"
-        "x86_64-darwin"
         "aarch64-darwin"
       ];
     };

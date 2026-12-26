@@ -7,12 +7,12 @@ Packages the [`gh-aw`](https://github.com/github/gh-aw) GitHub CLI extension as 
 - `default.nix`: `builders.default = toolboxLib.buildPrebuiltBinary { pname = "gh-aw"; ... }`, passed to `toolboxLib.buildPackage`.
 - URL: `https://github.com/github/gh-aw/releases/download/v<version>/<os>-<arch>` (bare binary, `sourceRoot = null`, no unpack).
 - Installs `$out/bin/gh-aw` (`meta.mainProgram = "gh-aw"`).
-- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin`.
+- Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
 - `data.json`: versions `0.88.7` (default), `0.88.2`, `0.81.6`, `0.74.0`, `0.68.3`.
 - No cross-package dependencies.
 
 ## Invariants
-- Each version entry carries `<system>.sha256` for all four systems (raw-file `fetchurl` hash).
+- Each version entry carries `<system>.sha256` for all three systems (raw-file `fetchurl` hash).
 - Version keys have no `v` prefix; the URL adds it.
 
 ## Side Effects

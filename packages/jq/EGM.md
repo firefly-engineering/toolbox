@@ -10,7 +10,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 - Registry entry `toolbox.jq`: `versions` = 1.8.1, 1.8.2; `default` = `1.8.2` (`_meta.default`).
 - Builder: `builders.default = toolboxLib.buildPrebuiltBinary { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/jq`.
-- Platforms: x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
+- Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
 - Asset URL: `https://github.com/jqlang/jq/releases/download/jq-${version}/jq-${platform}`.
 
 ## Invariants
@@ -33,4 +33,4 @@ printf '%s' "$PWD" > .devenv-root
 nix flake check --impure --override-input devenv-root "file+file://$PWD/.devenv-root"
 ```
 
-The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin; x86_64-darwin entries in platform tables are carried but not built.
+The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin.

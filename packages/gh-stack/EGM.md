@@ -7,12 +7,12 @@ Packages the [`gh-stack`](https://github.com/github/gh-stack) GitHub CLI extensi
 - `default.nix`: `builders.default = toolboxLib.buildPrebuiltBinary { pname = "gh-stack"; ... }`, passed to `toolboxLib.buildPackage`.
 - URL: `https://github.com/github/gh-stack/releases/download/v<version>/<os>-<arch>` (bare binary, no unpack).
 - Installs `$out/bin/gh-stack` (`meta.mainProgram = "gh-stack"`).
-- Platforms: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin`.
+- Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
 - `data.json`: versions `0.2.1` (default), `0.1.1`, `0.1.0`, `0.0.7`, `0.0.3`, `0.0.2`, `0.0.1`.
 - No cross-package dependencies.
 
 ## Invariants
-- Each version entry carries `<system>.sha256` for all four systems (raw-file `fetchurl` hash).
+- Each version entry carries `<system>.sha256` for all three systems (raw-file `fetchurl` hash).
 - Version keys have no `v` prefix; the URL adds it.
 
 ## Side Effects

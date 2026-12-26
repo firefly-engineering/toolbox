@@ -3,7 +3,7 @@
 # The registry's interface is that every entry is `{ versions; default; }` —
 # an attrset of version string -> derivation, plus the version key that
 # `.#<pkg>` resolves to. Nothing enforced that. The only gate was building the
-# full closure on a single system, so three of the four systems the flake
+# full closure on a single system, so most of the systems the flake
 # advertises got no verification at all, and a bad `data.json` edit surfaced
 # either as a build failure minutes in or (on darwin) not at all.
 #

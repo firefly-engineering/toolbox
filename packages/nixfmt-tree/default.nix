@@ -34,7 +34,7 @@ let
           homepage = "https://github.com/NixOS/nixfmt";
           license = licenses.mit;
           mainProgram = "treefmt";
-          platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+          platforms = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
         };
       };
   };

@@ -4,7 +4,6 @@
     "rustSrc": { "sha256": "sha256-XIRuvOvMfi4Hd6TNqhIFFpFZPxan6U7brl5iQcxi2Yw=" },
     "x86_64-linux": { "sha256": "sha256-UyazbFPeEdFIyPjatlU6PRAGws/TISNoMHP608MCYFs=" },
     "aarch64-linux": { "sha256": "sha256-C1FKjMHLzZOb/w8VFmH+WLbqXHp/ZFpQmMaeMujB4KI=" },
-    "x86_64-darwin": { "sha256": "sha256-DVrqYBHTtVPlqnFYCwzX+fBhTu8X9+V2fmvBYVQe2F8=" },
     "aarch64-darwin": { "sha256": "sha256-j3yd40wSxm3FWm291jsrlkXUQYd11Ll1sAeKYC9m4+g=" }
   },
   "1.97.0": {
@@ -14,9 +13,6 @@
     },
     "aarch64-linux": {
       "sha256": "sha256-TIj+MKdIqIU8GfToh2pksyAFvEy83kjpNzLQakMOgIo="
-    },
-    "x86_64-darwin": {
-      "sha256": "sha256-UIL1QtgAxK1p2zIKH1MXh8XCk0ZUre5DGo/jaD2/kLg="
     },
     "aarch64-darwin": {
       "sha256": "sha256-RPNQiWBcirjK+30h40l6V8JK5I54lym1kk/ScZ2uA4g="
@@ -30,9 +26,6 @@
     "aarch64-linux": {
       "sha256": "sha256-Nx6tzKlwYiGcvYWTYo610oArw3BRXQhf7c4bVrK67Vc="
     },
-    "x86_64-darwin": {
-      "sha256": "sha256-Y6bXF6XlOSrEPwoVk+eqvmEoyGhdMYy4kGA7FojLMzk="
-    },
     "aarch64-darwin": {
       "sha256": "sha256-8EqXTzV501JPa5vGSQonyfs1gFDnzYpkGUXzC/JMHc4="
     }
@@ -44,9 +37,6 @@
     },
     "aarch64-linux": {
       "sha256": "sha256-CUycNlMZEcXMfdarLTBpq43NdE1iObC9oTh7JD38OR4="
-    },
-    "x86_64-darwin": {
-      "sha256": "sha256-mYr3UP4sKPDb8ZPtxJbJp0B4UEhpaPQKwRqMit+3z6Y="
     },
     "aarch64-darwin": {
       "sha256": "sha256-A4KsDnrKsNqiRxBwFELp/ShBSLdSZb2y9Z44tgsDrDw="
@@ -60,9 +50,6 @@
     "aarch64-linux": {
       "sha256": "sha256-xv1tHJJe2YbfOywLibvJDOFa+2Lk1SKgVOfVDIVrPBo="
     },
-    "x86_64-darwin": {
-      "sha256": "sha256-Y/4nkx1LjaCwBp8T1NLAR5IgOlyrtN8X/xVJWqqrDvc="
-    },
     "aarch64-darwin": {
       "sha256": "sha256-nlWJPgFOaqdpJLTMJEoomtVt5NidNyH71cf0l7Meozw="
     }
@@ -74,9 +61,6 @@
     },
     "aarch64-linux": {
       "sha256": "sha256-Pjg/i0/KcQ0GANDB3pe3goFnK+LNpldey+HBg6EuOCI="
-    },
-    "x86_64-darwin": {
-      "sha256": "sha256-73H83NUO/TMBFE5wH68VEkETobLv6aERF119Hk8tMdI="
     },
     "aarch64-darwin": {
       "sha256": "sha256-Iiduz4JrIucY8JnXv33bjIiqRiMP26dJYqs8UDFHImg="

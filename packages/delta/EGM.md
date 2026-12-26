@@ -9,7 +9,7 @@ Packages [delta](https://github.com/dandavison/delta), a syntax-highlighting pag
   - Otherwise: `mkFromSource` (`makeRustPlatform` + `buildRustPackage` from `fetchFromGitHub` at `rev = version`, `doCheck = false`).
 - Installs `$out/bin/delta` (`meta.mainProgram = "delta"`).
 - `data.json`: versions `0.20.1` (default), `0.19.2`; `_meta.releases` = GitHub releases.
-- Prebuilt systems: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`. Any other system, `x86_64-darwin` included, has no prebuilt entry and builds from source. Neither builder sets `meta.platforms`.
+- Prebuilt systems: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`. Any other system has no prebuilt entry and builds from source. Neither builder sets `meta.platforms`.
 - Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (0.20.1 -> rust 1.98.1, 0.19.2 -> rust 1.94.0), source path only.
 
 ## Invariants

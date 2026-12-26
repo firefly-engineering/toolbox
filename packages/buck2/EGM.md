@@ -12,7 +12,7 @@ Packages Meta's Buck2 build system as a prebuilt, zstd-compressed binary from `f
 - Used by [buck2-toolchain](../buck2-toolchain/EGM.md).
 
 ## Invariants
-- Each version entry needs `rev` (from `gh api repos/facebook/buck2/commits/<tag> --jq .sha`) and `<system>.sha256` for all four systems.
+- Each version entry needs `rev` (from `gh api repos/facebook/buck2/commits/<tag> --jq .sha`) and `<system>.sha256` for all three systems.
 - A missing `rev` fails an `assert` when the version is instantiated, so `nix flake check` rejects the entry.
 - `passthru.rev` is passthru only: it does not change the derivation.
 

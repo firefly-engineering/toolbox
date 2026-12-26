@@ -7,7 +7,6 @@ let
     platforms = {
       "x86_64-linux" = "linux-x86_64";
       "aarch64-linux" = "linux-aarch_64";
-      "x86_64-darwin" = "osx-x86_64";
       "aarch64-darwin" = "osx-aarch_64";
     };
     url = { version, platform }:
@@ -23,7 +22,7 @@ let
       homepage = "https://protobuf.dev";
       license = licenses.bsd3;
       mainProgram = "protoc";
-      platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+      platforms = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
     };
   };
 in

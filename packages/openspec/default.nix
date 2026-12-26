@@ -50,7 +50,7 @@ let
           homepage = "https://github.com/Fission-AI/OpenSpec";
           license = licenses.mit;
           mainProgram = "openspec";
-          platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+          platforms = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
         };
       });
   };

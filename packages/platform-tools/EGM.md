@@ -10,7 +10,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 - Registry entry `toolbox.platform-tools`: `versions` = v1.54; `default` = `v1.54` (keys keep the `v` prefix).
 - Asset URL: `https://github.com/anza-xyz/platform-tools/releases/download/${version}/platform-tools-<os>-<arch>.tar.bz2`.
 - Installs `rust/`, `llvm/` and `version.md` into `$out`.
-- Platforms: x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin.
+- Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
 
 ## Invariants
 
@@ -32,4 +32,4 @@ printf '%s' "$PWD" > .devenv-root
 nix flake check --impure --override-input devenv-root "file+file://$PWD/.devenv-root"
 ```
 
-The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin; x86_64-darwin entries in platform tables are carried but not built.
+The flake exposes only x86_64-linux, aarch64-linux and aarch64-darwin.
