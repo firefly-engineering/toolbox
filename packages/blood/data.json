@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "default": "0.0.23",
+    "releases": "https://github.com/anomalyco/blood/releases"
+  },
+  "0.0.23": {
+    "owner": "anomalyco",
+    "repo": "blood",
+    "rev": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+    "sha256": "sha256-C40fsI6Ntp9S4sW0sI/bCtBG4T1dXuRvnLr0YodxAQE=",
+    "x86_64-linux": { "sha256": "sha256-Irx7SJZgffwNadq5HbVEFrlDZ7gWRud9EgVPaChm7Jo=" },
+    "aarch64-linux": { "sha256": "sha256-2RYk4ArHVg0hOxe24ORL0UdxCXGhWk+9aYW/bvtQbX4=" },
+    "aarch64-darwin": { "sha256": "sha256-8hGHioWeLCMKlSCSoQsHl5eDr8GNaKsyH06pJ8PjQ1U=" }
+  }
+}
