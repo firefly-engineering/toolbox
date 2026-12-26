@@ -5,7 +5,8 @@ let
     inherit pkgs;
     pname = "buck2";
     platforms = {
-      "x86_64-linux" = "x86_64-unknown-linux-gnu";
+      # musl: the gnu asset's jemalloc needs BMI2 and SIGILLs on older CPUs.
+      "x86_64-linux" = "x86_64-unknown-linux-musl";
       "aarch64-linux" = "aarch64-unknown-linux-gnu";
       "aarch64-darwin" = "aarch64-apple-darwin";
     };
