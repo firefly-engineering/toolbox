@@ -7,8 +7,8 @@ Packages [vitaly](https://github.com/bskaplou/vitaly), a Vial-compatible CLI for
 ## Interface
 
 - `default.nix`: `toolboxLib.buildRustPackage` (owner `bskaplou`, repo `vitaly`, default rev `v<version>`), passed to `toolboxLib.buildPackage { name = "vitaly"; }`.
-- `data.json`: version `0.1.32` (`_meta.default`), built with toolbox rust `1.95.0`.
-- `Cargo-<version>.lock` (today `Cargo-0.1.32.lock`): vendored lockfile passed as `cargoLock.lockFile`.
+- Versions, default and Rust pins: see `data.json`.
+- `Cargo-<version>.lock`: vendored lockfile passed as `cargoLock.lockFile`.
 - Output: `bin/vitaly`.
 - Cross-package deps: `toolbox.rust.versions.<rust>` ([rust](../rust/EGM.md)).
 - Platforms: not declared; there is no `meta.platforms`. The OS split only picks build inputs: Linux adds `pkg-config` + `udev`, Darwin adds `apple-sdk_15`.

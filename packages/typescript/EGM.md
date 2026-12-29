@@ -10,7 +10,7 @@ Packages the TypeScript compiler from the npm registry. Three builder variants c
   - `default` (6.x): fetches `typescript-<version>.tgz`, installs it under `lib/node_modules/typescript`, and writes `bin/tsc` and `bin/tsserver` shell wrappers running toolbox node.
   - `tsgo`: fetches `@typescript/native-preview-<platform>`; installs `lib/tsgo/` and `bin/tsgo` (symlink).
   - `ts7`: fetches `@typescript/typescript-<platform>`; installs `lib/typescript/` and `bin/tsc` (symlink). No `tsserver`: the language server is `tsc --lsp`.
-- `data.json`: `7.0.2` (`_meta.default`, `builder = "ts7"`), `6.0.3` (`default`), `7.0.0-dev.20260707.2` (`builder = "tsgo"`).
+- Versions and default: see `data.json`. 6.x entries use builder `default`, 7.0 native-preview entries `tsgo`, released 7.x entries `ts7`.
 - Cross-package deps: `default` uses `toolbox.nodejs.versions.${toolbox.nodejs.default}` ([nodejs](../nodejs/EGM.md)). Consumed by [typescript-toolchain](../typescript-toolchain/EGM.md).
 - Platforms: `tsgo`/`ts7` on `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (others throw); `default` declares none (pure JS).
 

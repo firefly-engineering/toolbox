@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.mdbook`: `versions` = 0.4.52, 0.5.2, 0.5.3; `default` = `0.5.3` (`_meta.default`).
+- Registry entry `toolbox.mdbook`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildPrebuiltBinary { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/mdbook`.
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.

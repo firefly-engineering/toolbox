@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.jq`: `versions` = 1.8.1, 1.8.2; `default` = `1.8.2` (`_meta.default`).
+- Registry entry `toolbox.jq`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildPrebuiltBinary { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/jq`.
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.

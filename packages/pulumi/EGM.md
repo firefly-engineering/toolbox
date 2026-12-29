@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.pulumi`: `versions` = 3.255.0, 3.262.0; `default` = `3.262.0` (`_meta.default`).
+- Registry entry `toolbox.pulumi`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildPrebuiltBinary { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/pulumi`, `pulumi-language-{bun,dotnet,go,java,nodejs,pcl,python,python-exec,yaml}`, `pulumi-resource-pulumi-{nodejs,python}`, `pulumi-watch`. On Linux they go through `autoPatchelfHook` (default `patchelf = true`).
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.

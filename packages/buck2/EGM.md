@@ -5,7 +5,7 @@ Packages Meta's Buck2 build system as a prebuilt, zstd-compressed binary from `f
 
 ## Interface
 - `default.nix`: `builders.default` wraps `toolboxLib.buildPrebuiltBinary { pname = "buck2"; ... }` with `overrideAttrs` adding `passthru.rev`.
-- Versions (date-named release tags): `2026-09-15` (`_meta.default`), `2026-07-01`, `2026-04-15`, `2026-03-15`, `2025-12-01`.
+- Version keys are upstream's date-named release tags. Versions and default: see `data.json`.
 - Installs `$out/bin/buck2` (decompressed from `buck2-<triple>.zst`). On Linux it goes through `autoPatchelfHook` (default `patchelf = true`).
 - Platforms table: x86_64/aarch64 Linux (`*-unknown-linux-gnu`), x86_64/aarch64 Darwin (`*-apple-darwin`).
 - `passthru.rev`: buck2 commit of the tag; consumed by turnkey to check against its pinned release.

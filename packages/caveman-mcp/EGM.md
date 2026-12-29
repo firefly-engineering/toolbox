@@ -5,7 +5,7 @@ Packages Caveman's MCP server (stdio): `caveman_retrieve` plus compress, stats a
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildPrebuiltBinary { pname = "caveman-mcp"; binaries = [ "caveman-mcp" ]; ... }`.
-- Versions: `2.1.0` (`_meta.default`), `2.0.2`.
+- Versions and default: see `data.json`.
 - Installs `$out/bin/caveman-mcp` (`meta.mainProgram`); single uncompressed binary `caveman-mcp_<os>_<arch>`.
 - Platforms table: linux/darwin x amd64/arm64.
 - Registered in Claude Code as server `caveman` (tools `mcp__caveman__*`).

@@ -8,7 +8,7 @@ Packages the [`gh-stack`](https://github.com/github/gh-stack) GitHub CLI extensi
 - URL: `https://github.com/github/gh-stack/releases/download/v<version>/<os>-<arch>` (bare binary, no unpack).
 - Installs `$out/bin/gh-stack` (`meta.mainProgram = "gh-stack"`).
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
-- `data.json`: versions `0.2.1` (default), `0.1.1`, `0.1.0`, `0.0.7`, `0.0.3`, `0.0.2`, `0.0.1`.
+- Versions and default: see `data.json`.
 - No cross-package dependencies.
 
 ## Invariants

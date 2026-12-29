@@ -7,9 +7,8 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.llm-toolchain` (stamp `kind = "toolchain"`, `components` per version): `versions` = 1 .. 10; `default` = `10`.
+- Registry entry `toolbox.llm-toolchain` (stamp `kind = "toolchain"`, `components` per version). Versions, default and component pins: see `data.json`.
 - Builder: `toolboxLib.buildToolchain { inherit toolbox pkgs; name = "llm-toolchain"; dataPath = ./data.json; }`; no custom Nix logic.
-- Default composition: `qmd` 2.8.3, `openspec` 1.6.0, `agentmemory` 0.9.27, `aperture-cli` 0.0.13, `caveman-proxy` 2.1.0, `caveman-mcp` 2.1.0, `code-review-graph` 2.3.9, `open-ontologies` 2.1.0, `open-ontologies-checkers` 2.1.0, and skill bundles `mattpocock-skills` 1.3.1, `caveman-skills` 3.2.0, `ponytail-skills` 5.1.0, `code-review-graph-skills` 2.3.9, `open-ontologies-skills` 2.1.0.
 - Because it holds several skill bundles, the output is itself a plugin directory with a synthesized `{ name, skills }` manifest and a flattened `passthru.skills`.
 
 ## Invariants

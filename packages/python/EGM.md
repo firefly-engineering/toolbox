@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.python`: `versions` = 3.13.12, 3.13.14, 3.13.15; `default` = `3.13.15`.
+- Registry entry `toolbox.python`. Versions and default: see `data.json`.
 - Asset URL: `https://github.com/astral-sh/python-build-standalone/releases/download/${release}/cpython-${version}+${release}-${targetTriple}-install_only_stripped.tar.gz`.
 - Installs the unpacked tree (`bin/python3`, `lib/`, ...) into `$out`.
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.

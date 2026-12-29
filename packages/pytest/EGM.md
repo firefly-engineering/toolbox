@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.pytest`: `versions` = 9.0.3, 9.1.1; `default` = `9.1.1`.
+- Registry entry `toolbox.pytest`. Versions and default: see `data.json`.
 - Builder: custom `builders.default` using `pythonPkgs.pytest.overridePythonAttrs` with `src = pkgs.fetchPypi { pname = "pytest"; inherit version; hash = versionData.sha256; }`.
 - Installs `bin/pytest` and `bin/py.test` as symlinks into the overridden pytest.
 

@@ -5,7 +5,7 @@ Toolchain meta-package bundling buck2 with reindeer (Buck2 BUILD-file generator 
 
 ## Interface
 - `default.nix`: `toolboxLib.buildToolchain { name = "buck2-toolchain"; dataPath = ./data.json; }`; stamp `kind = "toolchain"`.
-- Versions: `5` (`_meta.default`: buck2 2026-09-15, reindeer 2026.09.21.00), `4` (2026-07-01, 2026.04.27.00), `3` (2026-04-15, 2026.04.27.00), `2` (2026-03-15, 2026.03.09.00), `1` (2025-12-01, 2026.03.09.00).
+- Versions, default and component pins: see `data.json`.
 - Components: [buck2](../buck2/EGM.md) and [reindeer](../reindeer/EGM.md); the output links their `bin/` (`buck2`, `reindeer`).
 
 ## Invariants

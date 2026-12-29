@@ -5,9 +5,9 @@ Packages beads_rust (`br`), a local-first issue tracker storing tasks in SQLite,
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildRustPackage { pname = "beads-rust"; owner = "Dicklesworthstone"; repo = "beads_rust"; ... }`.
-- Versions: `0.1.14` (`_meta.default`).
+- Versions and default: see `data.json`.
 - Installs `$out/bin/br` (`meta.mainProgram`).
-- Cross-package dep: `toolbox.rust.versions.${versionData.rust}` (Rust 1.92.0).
+- Cross-package dep: `toolbox.rust.versions.${versionData.rust}` (pin: see `data.json`).
 - Build inputs: pkg-config, openssl.
 
 ## Invariants

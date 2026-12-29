@@ -7,8 +7,8 @@ Packages [qmk_hid](https://github.com/FrameworkComputer/qmk_hid), a CLI to talk 
 ## Interface
 
 - `default.nix`: `toolboxLib.buildRustPackage` (owner `FrameworkComputer`, repo `qmk_hid`, default rev `v<version>`), passed to `toolboxLib.buildPackage { name = "qmk_hid"; }`.
-- `data.json`: version `0.1.13` (`_meta.default`), built with toolbox rust `1.95.0`.
-- `Cargo-<version>.lock` (today `Cargo-0.1.13.lock`): vendored lockfile passed as `cargoLock.lockFile`.
+- Versions, default and Rust pins: see `data.json`.
+- `Cargo-<version>.lock`: vendored lockfile passed as `cargoLock.lockFile`.
 - Output: `bin/qmk_hid`.
 - Cross-package deps: `toolbox.rust.versions.<rust>` ([rust](../rust/EGM.md)).
 - Platforms: not declared; there is no `meta.platforms`. The OS split only picks build inputs: Linux adds `pkg-config` + `udev`, Darwin adds `apple-sdk_15`.

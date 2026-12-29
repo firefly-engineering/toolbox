@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.platform-tools`: `versions` = v1.54; `default` = `v1.54` (keys keep the `v` prefix).
+- Registry entry `toolbox.platform-tools`; version keys keep the `v` prefix. Versions and default: see `data.json`.
 - Asset URL: `https://github.com/anza-xyz/platform-tools/releases/download/${version}/platform-tools-<os>-<arch>.tar.bz2`.
 - Installs `rust/`, `llvm/` and `version.md` into `$out`.
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.

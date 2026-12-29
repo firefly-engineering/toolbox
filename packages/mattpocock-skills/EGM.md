@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.mattpocock-skills` (stamp `kind = "skill-bundle"`): `versions` = 1.1.0, 1.2.3, 1.3.1; `default` = `1.3.1`.
+- Registry entry `toolbox.mattpocock-skills` (stamp `kind = "skill-bundle"`). Versions and default: see `data.json`.
 - Builder: `toolboxLib.buildSkillBundle { inherit pkgs; name = "mattpocock-skills"; dataPath = ./data.json; }`.
 - Output: a plugin directory (`.claude-plugin/plugin.json` + selected `skills/<name>/`), plus `passthru.skills`, a flattened one-folder-per-skill view.
 - `_meta.fromClaudePlugin` = `true`.

@@ -9,7 +9,7 @@ It is a hand-written `symlinkJoin`, not `buildToolchain`: the wrapped `cargo-bui
 ## Interface
 
 - `default.nix`: returns `{ versions = { <default> = toolchain; }; default; toolbox = toolboxLib.mkStamp { kind = "toolchain"; meta; components = data.versions; }; }`, reading `data.json` with `toolboxLib.readData`.
-- `data.json`: version `v1.54` (`_meta.default`) pinning `platform-tools` `v1.54`; releases tracked at `https://github.com/anza-xyz/platform-tools/releases`.
+- Versions, default and component pins: see `data.json`. Releases are tracked at `https://github.com/anza-xyz/platform-tools/releases`.
 - `cargo-build-sbf.sh`: wrapper template installed as `$out/bin/cargo-build-sbf` via `substitute` (`@sbfSdk@`, `@rustup@`, `@cargoBuildSbf@`), replacing solana-cli's raw binary.
 - Output `bin/`: everything from `solana-cli` (`solana`, `solana-keygen`, `solana-test-validator`, `agave-*`, ...), `anchor`, `rustup`, and the wrapped `cargo-build-sbf`.
 - `passthru.sbfSdk` (the assembled SDK, `solana-sbf-sdk-<version>`) and `passthru.platformTools`.

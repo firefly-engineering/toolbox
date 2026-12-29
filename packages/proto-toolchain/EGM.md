@@ -7,9 +7,8 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.proto-toolchain` (stamp `kind = "toolchain"`, `components` per version): `versions` = 1, 2; `default` = `2`.
+- Registry entry `toolbox.proto-toolchain` (stamp `kind = "toolchain"`, `components` per version). Versions, default and component pins: see `data.json`.
 - Builder: `toolboxLib.buildToolchain { inherit toolbox pkgs; name = "proto-toolchain"; dataPath = ./data.json; }`; no custom Nix logic.
-- Default composition: `protobuf` 36.1, `protoc-gen-go` 1.36.12.
 
 ## Invariants
 

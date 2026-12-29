@@ -8,7 +8,7 @@ Packages the [Entire CLI](https://entire.io), which captures AI agent sessions a
 - URL: `https://github.com/entireio/cli/releases/download/v<version>/entire_<os>_<arch>.tar.gz`, flat archive (`sourceRoot = "."`). The platform strings carry the `.tar.gz` extension (`linux_amd64.tar.gz`, …), as in [gh](../gh/EGM.md) and [git-lfs](../git-lfs/EGM.md).
 - Installs `$out/bin/entire` and `$out/bin/git-remote-entire` (a git remote helper); `postInstall` installs bash, fish and zsh completions from `completions/`.
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (also stated in `meta.platforms`).
-- `data.json`: versions `0.11.4` (default), `0.10.6`, `0.10.5`, `0.8.42`.
+- Versions and default: see `data.json`.
 - No cross-package dependencies.
 
 ## Invariants

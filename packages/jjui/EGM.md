@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.jjui`: `versions` = 0.10.2 .. 0.10.11 (6 versions); `default` = `0.10.11` (`_meta.default`).
+- Registry entry `toolbox.jjui`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildPrebuiltBinary { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/jjui` (renamed from `jjui-<version>-<platform>`).
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.

@@ -8,7 +8,7 @@ Packages [golangci-lint](https://golangci-lint.run/), the Go linters runner, fro
 - URL: `https://github.com/golangci/golangci-lint/releases/download/v<version>/golangci-lint-<version>-<os>-<arch>.tar.gz`; `sourceRoot = "golangci-lint-<version>-<os>-<arch>"`.
 - Installs `$out/bin/golangci-lint`. No `meta.mainProgram`.
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
-- `data.json`: versions `2.15.0` (default), `2.12.2`, `2.11.3`.
+- Versions and default: see `data.json`.
 - No cross-package dependencies. Consumed by [go-toolchain](../go-toolchain/EGM.md).
 
 ## Invariants

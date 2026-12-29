@@ -5,13 +5,11 @@ Packages beadwork (`bw`), the git-native work tracker this repository itself use
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildGoPackage { pname = "beadwork"; subPackages = [ "cmd/bw" ]; ... }`. Its `extraArgs` sets `patches = toolboxLib.resolvePatches ./. versionData` and `nativeBuildInputs = [ pkgs.git ]`.
-- Versions: `0.13.3` (`_meta.default`), `0.13.0`, `0.12.3`, `0.11.7`, `0.11.6`.
+- Versions and default: see `data.json`.
 - Installs `$out/bin/bw` (`meta.mainProgram`); patched versions (0.12.3+) also install `$out/bin/bw-tui` via `versionData.subPackages = [ "cmd/bw" "cmd/bw-tui" ]`.
-- Cross-package dep: `toolbox.go.versions.${versionData.go}` (Go 1.26.1; 1.25.7 for 0.11.6).
+- Cross-package dep: `toolbox.go.versions.${versionData.go}` (pin: see `data.json`).
 - `patches/`: vendored patch files. They add Go sources (`cmd/bw-tui/*.go`) and a `.claude/skills/sync-tui/SKILL.md`.
-  - `patches/sigma-tui-0.12.3.patch`
-  - `patches/sigma-tui-0.13.0.patch`
-  - `patches/sigma-tui-0.13.3.patch`
+  - `patches/sigma-tui-<version>.patch`: one per patched version.
 
 ## Invariants
 - Each version entry needs `sha256`, `vendorHash` and `go`; optional `subPackages` overrides the builder default.

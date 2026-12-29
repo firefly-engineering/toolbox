@@ -8,11 +8,11 @@ Packages [Foundry](https://getfoundry.sh/), the Ethereum development toolkit, fr
 - URL: `https://github.com/foundry-rs/foundry/releases/download/<version>/foundry_<version>_<os>_<arch>.tar.gz`, flat archive (`sourceRoot = "."`).
 - Installs `$out/bin/forge`, `cast`, `anvil`, `chisel`. No `meta.mainProgram`.
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
-- `data.json`: versions `v1.7.1` (default), `v1.5.1`.
+- Versions and default: see `data.json`.
 - No cross-package dependencies. Consumed as a component by [solidity-toolchain](../solidity-toolchain/EGM.md).
 
 ## Invariants
-- Version keys carry the `v` prefix (`v1.7.1`), matching upstream tags; the URL interpolates the key verbatim in both the tag and the file name.
+- Version keys carry the `v` prefix (`v<x.y.z>`), matching upstream tags; the URL interpolates the key verbatim in both the tag and the file name.
 - Each version entry carries `<system>.sha256` for all three systems (raw-archive `fetchurl` hash).
 
 ## Side Effects

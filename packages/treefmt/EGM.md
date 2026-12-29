@@ -7,7 +7,7 @@ Packages [treefmt](https://github.com/numtide/treefmt), the multi-formatter runn
 ## Interface
 
 - `default.nix`: `toolboxLib.buildPrebuiltBinary` builder passed to `toolboxLib.buildPackage { name = "treefmt"; }`.
-- `data.json`: version `2.5.0` (`_meta.default`).
+- Versions and default: see `data.json`.
 - Output: `bin/treefmt`.
 - Asset URL: `https://github.com/numtide/treefmt/releases/download/v<version>/treefmt_<version>_<os>_<arch>.tar.gz`; a flat archive (`sourceRoot = "."`).
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (from the `platforms` table; any other system throws and is filtered out by `availableVersions`).

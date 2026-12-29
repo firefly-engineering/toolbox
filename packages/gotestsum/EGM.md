@@ -6,7 +6,7 @@ Builds [gotestsum](https://github.com/gotestyourself/gotestsum), a human-friendl
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildGoPackage { owner = "gotestyourself"; repo = "gotestsum"; ... }` (default `rev = "v<version>"`, `subPackages = [ "." ]`), passed to `toolboxLib.buildPackage`.
 - Installs `$out/bin/gotestsum` (`meta.mainProgram = "gotestsum"`).
-- `data.json`: version `1.13.0` (default, go 1.26.2).
+- Versions and default: see `data.json`.
 - Cross-package dependency: `toolbox.go.versions.${versionData.go}` ([go](../go/EGM.md)). Consumed by [go-toolchain](../go-toolchain/EGM.md).
 
 ## Invariants

@@ -5,7 +5,7 @@ Pins the Buck2 prelude (`facebook/buck2-prelude`) at specific commits. The deriv
 
 ## Interface
 - `default.nix`: custom builder `builders.default = version: versionData: pkgs.fetchFromGitHub { rev = versionData.rev; hash = versionData.sha256; ... }`.
-- Versions (named after buck2 release dates, but not every buck2 release has one: buck2 `2026-04-15`, pinned by buck2-toolchain `3`, has no prelude entry): `2026-09-15` (`_meta.default`), `2026-07-01`, `2026-03-15`, `2025-12-01`.
+- Version keys are buck2 release dates, but not every buck2 release has an entry (buck2 `2026-04-15` has none). Versions and default: see `data.json`.
 - `passthru.version` and `passthru.preludeRev` (the pinned commit) for downstream consumers (turnkey).
 - No binaries; no cross-package deps.
 

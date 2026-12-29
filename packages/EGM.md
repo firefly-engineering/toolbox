@@ -4,6 +4,8 @@
 
 One directory per registry entry. The root `flake.nix` auto-discovers every subdirectory with `builtins.readDir ./packages` and imports `packages/<name>/default.nix` with `{ pkgs, lib, toolbox, toolboxLib }`. Each import returns a stamped `{ versions; default; toolbox; }` entry: 70 packages, 14 toolchains and 6 skill bundles. Version metadata lives in each `data.json`; the Nix code reads it. See [lib](../lib/EGM.md) for the builders and [AGENTS.md](../AGENTS.md) for the data schema.
 
+Package `EGM.md` files do not restate `data.json` values: not which versions exist, which is the default, or what the current or default version composes or pins. They point at `data.json` instead. Statements about behaviour tied to a fixed version ("from version X", "version X uses builder Y") are fine, as long as changing the default or adding a version cannot make them false.
+
 Directories that hold no code and get no contract: `beadwork/patches/`, `jj-hunk/patches/` and `qmk/patches/` (vendored fork patches, resolved by `toolboxLib.resolvePatches`).
 
 ## Subdirectories & Boundaries

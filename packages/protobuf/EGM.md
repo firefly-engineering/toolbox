@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.protobuf`: `versions` = 35.1, 36.1; `default` = `36.1` (`_meta.default`).
+- Registry entry `toolbox.protobuf`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildPrebuiltBinary { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/protoc`, plus the well-known type `.proto` files under `include/`.
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.

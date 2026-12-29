@@ -7,7 +7,7 @@ Packages [ty](https://github.com/astral-sh/ty), Astral's Python type checker, fr
 ## Interface
 
 - `default.nix`: `toolboxLib.buildPrebuiltBinary` builder passed to `toolboxLib.buildPackage { name = "ty"; }`.
-- `data.json`: versions `0.0.86` (`_meta.default`), `0.0.78`, `0.0.69`, `0.0.58`, `0.0.56`, `0.0.35`.
+- Versions and default: see `data.json`.
 - Output: `bin/ty`.
 - Asset URL: `https://github.com/astral-sh/ty/releases/download/<version>/ty-<rust-triple>.tar.gz` (tags have no `v` prefix), unpacked into `ty-<rust-triple>/`.
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (from the `platforms` table; any other system throws and is filtered out by `availableVersions`).

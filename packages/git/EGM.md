@@ -9,7 +9,7 @@ Builds [Git](https://git-scm.com) from the kernel.org release tarball with a cus
 - `makeFlags`: `prefix=$(out)`, `NO_TCLTK=1` (no gitk/git-gui), `INSTALL_SYMLINKS=1`, `NO_RUST=1`. `doCheck = false`.
 - Installs the standard git tree under `$out` (`meta.mainProgram = "git"`).
 - Platforms: wherever nixpkgs `stdenv` builds it (no explicit `meta.platforms`).
-- `data.json`: versions `2.55.0` (default), `2.54.0`, `2.53.0`; `_meta.releases` = `github.com/git/git/tags`.
+- Versions and default: see `data.json`. `_meta.releases` = `github.com/git/git/tags`.
 - No cross-package dependencies (dependencies come from nixpkgs).
 
 ## Invariants

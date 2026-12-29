@@ -5,7 +5,7 @@ Packages Biome (formatter and linter for web languages) as a prebuilt single bin
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildPrebuiltBinary { pname = "biome"; binaries = [ "biome" ]; ... }`.
-- Versions: `2.5.2` (`_meta.default`), `2.4.7`, `2.4.6`.
+- Versions and default: see `data.json`.
 - Installs `$out/bin/biome`.
 - Platforms table: x86_64-linux, aarch64-linux, aarch64-darwin (assets `biome-<os>-<arch>` under tag `@biomejs/biome@<version>`).
 - No cross-package deps.

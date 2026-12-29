@@ -9,7 +9,7 @@ Packages [GitHub CLI](https://cli.github.com) (`gh`) from upstream prebuilt rele
 - `sourceRoot` is a function stripping `.tar.gz`/`.zip` from the platform string: `gh_<version>_<os>_<arch>`.
 - Installs `bin/gh` as `$out/bin/gh` (`meta.mainProgram = "gh"`).
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
-- `data.json`: versions `2.101.0` (default), `2.100.0`, `2.96.0`, `2.95.0`, `2.92.0`, `2.91.0`, `2.90.0`.
+- Versions and default: see `data.json`.
 - No cross-package dependencies.
 
 ## Invariants

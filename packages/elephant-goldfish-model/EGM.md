@@ -8,11 +8,11 @@ Ships the [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-
 - Store path name: `elephant-goldfish-model-<version>` (it appears in `--plugin-dir` flags).
 - `passthru.version` = the version key.
 - No binaries; consumers point their harness at the store path as a plugin directory.
-- `data.json`: version `2026-10-24` (default); `_meta.releases` = upstream `commits/main`.
+- Versions and default: see `data.json`. `_meta.releases` = upstream GitHub releases.
 - No cross-package dependencies.
 
 ## Invariants
-- Upstream has no tags and does not bump its manifest `version`, so version keys are commit dates (`YYYY-MM-DD`).
+- Version keys are upstream's release tags without the `v`, each pinned to the tag's commit. Entries from before upstream tagged releases are keyed by commit date (`YYYY-MM-DD`).
 - Each entry carries `rev` (a full commit SHA) and `sha256` (`--unpack` hash of that commit's archive).
 - The output must stay the unmodified upstream tree: no skill selection or manifest rewriting.
 

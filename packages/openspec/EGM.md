@@ -7,10 +7,10 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.openspec`: `versions` = 1.6.0; `default` = `1.6.0`.
+- Registry entry `toolbox.openspec`. Versions and default: see `data.json`.
 - Builder: custom `builders.default` using `pkgs.buildNpmPackage` with `npmDeps = null`, `pnpmDeps = pkgs.fetchPnpmDeps { fetcherVersion = 4; ... }`, `npmConfigHook = pkgs.pnpmConfigHook`, `dontNpmPrune = true`.
 - Installs `bin/openspec` (`mainProgram`).
-- Cross-package dependency: `toolbox.pnpm.versions.${versionData.pnpm}` (default pins pnpm 11.17.0), not nixpkgs' pnpm.
+- Cross-package dependency: `toolbox.pnpm.versions.${versionData.pnpm}` (pin: see `data.json`), not nixpkgs' pnpm.
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
 
 ## Invariants

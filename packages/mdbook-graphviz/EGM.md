@@ -7,10 +7,10 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.mdbook-graphviz`: `versions` = 0.2.1; `default` = `0.2.1` (`_meta.default`).
+- Registry entry `toolbox.mdbook-graphviz`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildRustPackage { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/mdbook-graphviz` (`--bin mdbook-graphviz`), wrapped with nixpkgs `graphviz` prefixed on `PATH`.
-- Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (default version pins Rust `1.92.0`).
+- Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (pin: see `data.json`).
 
 ## Invariants
 

@@ -7,7 +7,7 @@ Builds [go-licenses](https://github.com/google/go-licenses), which reports the l
 - `default.nix`: a local `mkBuilder extraArgs` wraps `toolboxLib.buildGoPackage { owner = "google"; repo = "go-licenses"; ... }` (default `rev = "v<version>"`, `subPackages = [ "." ]`).
 - Builders: `default` (no extra args) and `legacy` (`proxyVendor = true`).
 - Installs `$out/bin/go-licenses` (`meta.mainProgram = "go-licenses"`).
-- `data.json`: versions `2.0.1` (default, builder `default`), `1.6.0` (builder `legacy`); both pin `go = "1.26.2"`.
+- Versions, default and Go pins: see `data.json`. `1.6.0` uses builder `legacy`; `2.0.1` uses `default`.
 - Cross-package dependency: `toolbox.go.versions.${versionData.go}` ([go](../go/EGM.md)).
 
 ## Invariants

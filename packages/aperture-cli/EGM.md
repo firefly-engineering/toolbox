@@ -5,7 +5,7 @@ Packages Tailscale's `aperture` launcher for agentic coding tools through Apertu
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildPrebuiltBinary { pname = "aperture-cli"; ... }` passed to `toolboxLib.buildPackage`.
-- Versions: `0.0.13` (`_meta.default`).
+- Versions and default: see `data.json`.
 - Installs `$out/bin/aperture` (`meta.mainProgram`).
 - Platforms table: x86_64-linux (`linux_amd64`), aarch64-linux (`linux_arm64`), aarch64-darwin (`darwin_arm64`).
 - Assets: Linux `aperture-cli_<platform>.tar.gz` (flat, binary `aperture`); macOS `aperture_v<version>_<platform>.zip` (binary `release/aperture_<platform>`, renamed to `aperture`). `sourceRoot = "."`.

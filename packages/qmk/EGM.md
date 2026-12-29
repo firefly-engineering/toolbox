@@ -7,10 +7,10 @@ Packages the [QMK CLI](https://github.com/qmk/qmk_cli) by overriding nixpkgs' `p
 ## Interface
 
 - `default.nix`: `builders.default` = `pkgs.qmk.overridePythonAttrs`, passed to `toolboxLib.buildPackage { name = "qmk"; }`.
-- `data.json`: version `1.2.0` (`_meta.default`); releases tracked at `https://github.com/qmk/qmk_cli/tags`.
+- Versions and default: see `data.json`. Releases are tracked at `https://github.com/qmk/qmk_cli/tags`.
 - Output: the nixpkgs `qmk` CLI (`bin/qmk`), with `dos2unix` and `dfu-util` added to `propagatedBuildInputs`.
 - Platforms: inherited from nixpkgs `qmk`.
-- `patches/` (no code): `sigma-alt-home-1.2.0.patch`, vendored from fork `sigma/qmk_cli` branch `alt-home`.
+- `patches/` (no code): `sigma-alt-home-<version>.patch`, vendored from fork `sigma/qmk_cli` branch `alt-home`.
 
 ## Invariants
 

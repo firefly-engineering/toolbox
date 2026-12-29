@@ -5,9 +5,9 @@ Packages beads (`bd`), an issue tracker for AI-supervised coding workflows, buil
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildGoPackage { pname = "beads"; subPackages = [ "cmd/bd" ]; ... }`.
-- Versions: `0.60.0` (`_meta.default`), `0.52.0`, `0.51.0`.
+- Versions and default: see `data.json`.
 - Installs `$out/bin/bd` (`meta.mainProgram`) and symlink `$out/bin/beads`; fish, bash and zsh completions under `$out/share`.
-- Cross-package dep: `toolbox.go.versions.${versionData.go}` (Go 1.26.1 for 0.60.0, 1.25.6 for 0.52.0/0.51.0).
+- Cross-package dep: `toolbox.go.versions.${versionData.go}` (pin: see `data.json`).
 - Build inputs: git, pkg-config, icu.
 
 ## Invariants

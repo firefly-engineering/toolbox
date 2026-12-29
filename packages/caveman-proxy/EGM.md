@@ -5,7 +5,7 @@ Packages Caveman's standalone gateway: a base-URL-swap reverse proxy for LLM tra
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildPrebuiltBinary { pname = "caveman-proxy"; binaries = [ "caveman-proxy" ]; ... }`.
-- Versions: `2.1.0` (`_meta.default`), `2.0.2`.
+- Versions and default: see `data.json`.
 - Installs `$out/bin/caveman-proxy` (`meta.mainProgram`); single binary `caveman-proxy_<os>_<arch>`.
 - Platforms table: linux/darwin x amd64/arm64.
 - Siblings: [caveman-mcp](../caveman-mcp/EGM.md) (shared `ccr.db`), [caveman-skills](../caveman-skills/EGM.md) (skills, separate `v<version>` tags).

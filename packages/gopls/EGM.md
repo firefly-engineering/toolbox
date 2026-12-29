@@ -7,7 +7,7 @@ Builds [gopls](https://pkg.go.dev/golang.org/x/tools/gopls), the official Go lan
 - `default.nix`: `builders.default = toolboxLib.buildGoPackage { owner = "golang"; repo = "tools"; rev = { version }: "gopls/v${version}"; extraArgs.sourceRoot = "source/gopls"; ... }`, passed to `toolboxLib.buildPackage`.
 - Builds the `gopls` sub-module (its own `go.mod`) with the default `subPackages = [ "." ]`.
 - Installs `$out/bin/gopls` (`meta.mainProgram = "gopls"`).
-- `data.json`: versions `0.24.0` (default, go 1.27.2), `0.23.0` (go 1.26.4), `0.22.0` (go 1.26.4), `0.21.1` (go 1.26.0).
+- Versions and default: see `data.json`.
 - Cross-package dependency: `toolbox.go.versions.${versionData.go}` ([go](../go/EGM.md)). Consumed by [go-toolchain](../go-toolchain/EGM.md).
 
 ## Invariants

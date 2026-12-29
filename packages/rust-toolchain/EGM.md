@@ -7,7 +7,7 @@ Bundles the Rust toolchain, its language server and `cargo-edit`. A toolchain is
 ## Interface
 
 - `default.nix`: `toolboxLib.buildToolchain { name = "rust-toolchain"; dataPath = ./data.json; }`.
-- `data.json`: versions `1`..`5`, `_meta.default` = `5` (`rust 1.98.1`, `rust-analyzer 2026-07-06`, `cargo-edit 0.13.9`). No `_meta.releases`.
+- Versions, default and component pins: see `data.json`. No `_meta.releases`.
 - Components: [rust](../rust/EGM.md), [rust-analyzer](../rust-analyzer/EGM.md), [cargo-edit](../cargo-edit/EGM.md).
 
 ## Invariants

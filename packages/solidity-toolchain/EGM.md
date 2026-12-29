@@ -7,7 +7,7 @@ Bundles the Solidity compiler and Foundry. A toolchain is a meta-package: each v
 ## Interface
 
 - `default.nix`: `toolboxLib.buildToolchain { name = "solidity-toolchain"; dataPath = ./data.json; }`.
-- `data.json`: versions `1`..`3`, `_meta.default` = `3` (`solc 0.8.35`, `foundry v1.5.1`). No `_meta.releases`.
+- Versions, default and component pins: see `data.json`. No `_meta.releases`.
 - Components: [solc](../solc/EGM.md), [foundry](../foundry/EGM.md).
 
 ## Invariants

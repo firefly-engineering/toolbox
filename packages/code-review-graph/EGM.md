@@ -5,7 +5,7 @@ Packages code-review-graph, a tree-sitter code knowledge graph served to agents 
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildUvApplication { pname = "code-review-graph"; owner = "tirth8205"; repo = "code-review-graph"; python = pkgs.python313; ... }`.
-- Versions: `2.3.9` (`_meta.default`).
+- Versions and default: see `data.json`.
 - Installs the project's own entry points only (`$out/bin/code-review-graph`, `meta.mainProgram`); no optional extras.
 - `data.json` also feeds [code-review-graph-skills](../code-review-graph-skills/EGM.md).
 

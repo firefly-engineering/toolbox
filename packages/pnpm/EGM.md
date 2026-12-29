@@ -7,12 +7,12 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.pnpm`: `versions` = 11.17.0, 12.3.4; `default` = `12.3.4`.
+- Registry entry `toolbox.pnpm`. Versions and default: see `data.json`.
 - Asset URL: `https://github.com/pnpm/pnpm/releases/download/v${version}/pnpm-${platform}.tar.gz`.
 - Installs `libexec/pnpm/{pnpm,dist/}` and symlinks `bin/pnpm` to the launcher.
 - `passthru.nodejs-slim = pkgs.nodejs-slim`, which nixpkgs' `fetchPnpmDeps` reads.
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
-- Consumed by [openspec](../openspec/EGM.md), [js-toolchain](../js-toolchain/EGM.md) and [typescript-toolchain](../typescript-toolchain/EGM.md) (versions 4 and 5).
+- Consumed by [openspec](../openspec/EGM.md), [js-toolchain](../js-toolchain/EGM.md) and [typescript-toolchain](../typescript-toolchain/EGM.md) (from version 4).
 
 ## Invariants
 
