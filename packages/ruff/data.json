@@ -1,7 +1,12 @@
 {
   "_meta": {
-    "default": "0.17.0",
+    "default": "0.17.8",
     "releases": "https://github.com/astral-sh/ruff/releases"
+  },
+  "0.17.8": {
+    "x86_64-linux": { "sha256": "sha256-648Dc7cSyC4yj4VmXR25jKNELH46e/a6ZLycuq+U1dU=" },
+    "aarch64-linux": { "sha256": "sha256-Mx19PkocLy+vVDNveWxbd/Mb79V/qzcLnu7AKynEbhk=" },
+    "aarch64-darwin": { "sha256": "sha256-SgNyXII9qmQuUz2zpQuNdrERSWJuw5sLzBrUs1ZwT1s=" }
   },
   "0.17.0": {
     "x86_64-linux": { "sha256": "sha256-yU/B3HHwVNBtnxFJRC3LRxUWqit9S36BJOBdCC1MkdM=" },
