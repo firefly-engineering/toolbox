@@ -7,9 +7,9 @@ Bundles the TypeScript compiler with Node.js, Biome, Bun and (from version 4) pn
 ## Interface
 
 - `default.nix`: `toolboxLib.buildToolchain { name = "typescript-toolchain"; dataPath = ./data.json; }`.
-- `data.json`: versions `1`..`5`, `_meta.default` = `5` (`typescript 7.0.2`, `nodejs 24.20.0`, `biome 2.5.2`, `bun 1.4.2`, `pnpm 12.3.4`). No `_meta.releases`.
+- Versions, default and component pins: see `data.json`. No `_meta.releases`.
 - Components: [typescript](../typescript/EGM.md), [nodejs](../nodejs/EGM.md), [biome](../biome/EGM.md), [bun](../bun/EGM.md), [pnpm](../pnpm/EGM.md) (versions `4`+).
-- Version `5` pins TypeScript 7 (`ts7` builder: native `tsc`, no `tsserver`); versions `1`..`4` pin `6.0.3` (`tsc` + `tsserver`).
+- A TypeScript 7 pin (`ts7` builder) gives a native `tsc` with no `tsserver`; a 6.x pin gives `tsc` + `tsserver`.
 
 ## Invariants
 

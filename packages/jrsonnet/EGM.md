@@ -7,10 +7,10 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.jrsonnet`: `versions` = 0.5.0-pre96-test; `default` = `0.5.0-pre96-test` (`_meta.default`).
+- Registry entry `toolbox.jrsonnet`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildRustPackage { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/jrsonnet` (`--bin jrsonnet`).
-- Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (default version pins Rust `1.92.0`).
+- Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (pin: see `data.json`).
 
 ## Invariants
 

@@ -5,13 +5,13 @@ Packages beads_viewer (`bv`), a terminal UI for the Beads issue tracker, built f
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildGoPackage { pname = "beads-viewer"; subPackages = [ "cmd/bv" ]; ... }`.
-- Versions: `0.15.2` (`_meta.default`, Go 1.26.1), `0.14.4` (Go 1.26.0).
+- Versions and default: see `data.json`.
 - Installs `$out/bin/bv` (`meta.mainProgram`).
 - Cross-package dep: `toolbox.go.versions.${versionData.go}`.
 - `ldflags` stamps `github.com/Dicklesworthstone/beads_viewer/pkg/version.Version=v<version>`.
 
 ## Invariants
-- Each version entry needs `sha256`, `vendorHash` and `go`. Both current entries set `vendorHash` to `null` (upstream vendors its modules in-tree).
+- Each version entry needs `sha256`, `vendorHash` and `go`. `vendorHash` is `null` where upstream vendors its modules in-tree.
 - `postPatch` rewrites the `go` line in `go.mod` to the pinned Go's version; `GOTOOLCHAIN = "auto"`.
 - Tests are skipped (`doCheck = false`, set by `buildGoPackage`).
 

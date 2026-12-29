@@ -7,7 +7,7 @@ Packages the official Rust toolchain from `static.rust-lang.org` prebuilt dist t
 ## Interface
 
 - `default.nix`: custom `builders.default` (`stdenv.mkDerivation`) passed to `toolboxLib.buildPackage { name = "rust"; }`.
-- `data.json`: versions `1.98.1` (`_meta.default`), `1.97.0`, `1.96.0`, `1.95.0`, `1.94.0`, `1.92.0`.
+- Versions and default: see `data.json`.
 - Output: one prefix with components `rustc`, `cargo`, `rust-std-<host-triple>`, `clippy-preview`, `rustfmt-preview` (`bin/rustc`, `bin/cargo`, `bin/cargo-clippy`, `bin/clippy-driver`, `bin/rustfmt`, ...); installer manifests under `lib/rustlib/` are removed.
 - `passthru.targetPlatforms = lib.platforms.all`, `passthru.badTargetPlatforms = [ ]`: lets it serve as `rustc` for `pkgs.makeRustPlatform`.
 - `passthru.rustSrc`: a separate `rust-src-<version>` derivation with the std sources at `lib/rustlib/src/rust/library`, for `RUST_SRC_PATH`. It is passthru, so it does not change the toolchain derivation.

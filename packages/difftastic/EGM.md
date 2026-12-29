@@ -8,7 +8,7 @@ Packages [difftastic](https://difftastic.wilfred.me.uk), a structural diff tool,
 - URL: `https://github.com/Wilfred/difftastic/releases/download/<version>/difft-<triple>.tar.gz`, flat archive (`sourceRoot = "."`).
 - Installs `$out/bin/difft` (`meta.mainProgram = "difft"`).
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (Rust target triples as asset strings).
-- `data.json`: versions `0.70.0` (default), `0.69.0`, `0.68.0`.
+- Versions and default: see `data.json`.
 - No cross-package dependencies.
 
 ## Invariants

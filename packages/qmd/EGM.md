@@ -7,10 +7,10 @@ Packages [qmd](https://github.com/tobi/qmd) (Query Markup Documents: on-device h
 ## Interface
 
 - `default.nix`: custom `builders.default` (two `mkDerivation`s: `qmd-node-modules` FOD + `qmd`) passed to `toolboxLib.buildPackage { name = "qmd"; }`.
-- `data.json`: versions `2.8.3` (`_meta.default`), `2.5.3`.
+- Versions and default: see `data.json`.
 - Output: `$out/bin/qmd` (a `makeWrapper` around toolbox bun running `$out/lib/qmd/src/cli/qmd.ts`, with `DYLD_LIBRARY_PATH`/`LD_LIBRARY_PATH` set to nixpkgs `sqlite`); `$out/lib/qmd/{node_modules,src,skills,package.json}`.
 - Cross-package deps: `toolbox.bun.versions.<bun>`, or `toolbox."bun-baseline".versions.<bun>` on x86_64 when that version exists ([bun](../bun/EGM.md), [bun-baseline](../bun-baseline/EGM.md)).
-- Platforms: `meta.platforms` is set per version to exactly the systems keyed in that version's `nodeModules`. `2.8.3` has `aarch64-darwin`, `aarch64-linux` and `x86_64-linux`; `2.5.3` has only `aarch64-darwin` and `x86_64-linux`.
+- Platforms: `meta.platforms` is set per version to exactly the systems keyed in that version's `nodeModules`. `2.5.3` has no `aarch64-linux`.
 
 ## Invariants
 

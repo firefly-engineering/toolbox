@@ -5,8 +5,8 @@ Skill bundle packaging Caveman's self-contained agent skills as a Claude Code pl
 
 ## Interface
 - `default.nix`: `toolboxLib.buildSkillBundle { name = "caveman-skills"; dataPath = ./data.json; }`; stamp `kind = "skill-bundle"`.
-- Versions: `3.2.0` (`_meta.default`), `3.1.0`; each pins `JuliusBrussee/caveman` at the commit its `v<version>` tag points at.
-- Selected skills: `caveman`, `ultracave`, `megacave`, `caveman-commit`, `caveman-review`, `caveman-help`.
+- Versions and default: see `data.json`. Each version pins `JuliusBrussee/caveman` at the commit its `v<version>` tag points at.
+- Selected skills: each version's `select` allowlist in `data.json`.
 - Output: `.claude-plugin/plugin.json` (synthesized `{ name, skills }`) plus the skill directories; `passthru.skills` is the flattened one-folder-per-skill view.
 
 ## Invariants

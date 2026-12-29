@@ -8,7 +8,7 @@ Packages [hunk](https://github.com/modem-dev/hunk), a review-first terminal diff
 - URL: `https://github.com/modem-dev/hunk/releases/download/v<version>/hunkdiff-<os>-<arch>.tar.gz`; `sourceRoot = "hunkdiff-<os>-<arch>"`.
 - Installs `$out/bin/hunk` (`meta.mainProgram = "hunk"`); `postInstall` creates the relative symlink `$out/bin/hunkdiff -> hunk` (not via the `symlinks` parameter), copies `skills/` to `$out/skills` and `metadata.json` to `$out/metadata.json`.
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (asset strings use `x64`/`arm64`).
-- `data.json`: versions `0.23.0` (default), `0.22.0`, `0.21.1`, `0.17.7`, `0.17.0`, `0.16.0`.
+- Versions and default: see `data.json`.
 - No cross-package dependencies.
 
 ## Invariants

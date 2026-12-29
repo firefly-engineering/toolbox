@@ -8,7 +8,7 @@ Packages the [`gh-aw`](https://github.com/github/gh-aw) GitHub CLI extension as 
 - URL: `https://github.com/github/gh-aw/releases/download/v<version>/<os>-<arch>` (bare binary, `sourceRoot = null`, no unpack).
 - Installs `$out/bin/gh-aw` (`meta.mainProgram = "gh-aw"`).
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
-- `data.json`: versions `0.88.7` (default), `0.88.2`, `0.81.6`, `0.74.0`, `0.68.3`.
+- Versions and default: see `data.json`.
 - No cross-package dependencies.
 
 ## Invariants

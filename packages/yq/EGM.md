@@ -7,7 +7,7 @@ Packages [yq](https://mikefarah.gitbook.io/yq/) (mikefarah), the YAML/JSON/XML/C
 ## Interface
 
 - `default.nix`: `toolboxLib.buildPrebuiltBinary` builder passed to `toolboxLib.buildPackage { name = "yq"; }`.
-- `data.json`: version `4.53.3` (`_meta.default`).
+- Versions and default: see `data.json`.
 - Output: `bin/yq`.
 - Asset URL: `https://github.com/mikefarah/yq/releases/download/v<version>/yq_<os>_<arch>`; single uncompressed binary.
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (from the `platforms` table; any other system throws and is filtered out by `availableVersions`).

@@ -7,16 +7,15 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.js-toolchain` (stamp `kind = "toolchain"`, `components` per version): `versions` = 1 .. 7; `default` = `7`.
+- Registry entry `toolbox.js-toolchain` (stamp `kind = "toolchain"`, `components` per version). Versions, default and component pins: see `data.json`.
 - Builder: `toolboxLib.buildToolchain { inherit toolbox pkgs; name = "js-toolchain"; dataPath = ./data.json; }`; no custom Nix logic.
-- Default composition: `nodejs` 24.20.0, `biome` 2.5.2, `bun` 1.4.2, `pnpm` 12.3.4.
 
 ## Invariants
 
 - Every component key is a toolbox package name and every pin is a version key in that package's `data.json`; `nix flake check` fails otherwise.
 - Versions are integer strings; a new composition is a new version key, existing ones are never edited.
 - Available systems are the intersection of the components' `meta.platforms`.
-- Only versions 6 and 7 have a `pnpm` component.
+- Versions from 6 have a `pnpm` component.
 
 ## Side Effects
 

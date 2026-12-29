@@ -5,9 +5,9 @@ Packages cargo-edit (Cargo subcommands such as `cargo add`, `cargo rm` and `carg
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildRustPackage { pname = "cargo-edit"; owner = "killercup"; repo = "cargo-edit"; ... }`.
-- Versions: `0.13.9` (`_meta.default`).
+- Versions and default: see `data.json`.
 - Installs the crate's cargo subcommand binaries into `$out/bin` (`meta.mainProgram = "cargo-add"`).
-- Cross-package dep: `toolbox.rust.versions.${versionData.rust}` (Rust 1.92.0).
+- Cross-package dep: `toolbox.rust.versions.${versionData.rust}` (pin: see `data.json`).
 - Build inputs: pkg-config, openssl.
 
 ## Invariants

@@ -7,10 +7,10 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.mdbook-admonish`: `versions` = 1.20.0; `default` = `1.20.0` (`_meta.default`).
+- Registry entry `toolbox.mdbook-admonish`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildRustPackage { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/mdbook-admonish` (`--bin mdbook-admonish`).
-- Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (default version pins Rust `1.92.0`).
+- Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (pin: see `data.json`).
 
 ## Invariants
 

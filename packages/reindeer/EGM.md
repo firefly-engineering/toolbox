@@ -7,7 +7,7 @@ Packages [reindeer](https://github.com/facebookincubator/reindeer), which genera
 ## Interface
 
 - `default.nix`: `toolboxLib.buildRustPackage` (owner `facebookincubator`, repo `reindeer`, default rev `v<version>`; tags are v-prefixed calver), passed to `toolboxLib.buildPackage { name = "reindeer"; }`.
-- `data.json`: versions `2026.09.21.00` (`_meta.default`, rust `1.98.1`), `2026.04.27.00` (rust `1.95.0`), `2026.03.09.00` (rust `1.92.0`).
+- Versions, default and Rust pins: see `data.json`.
 - Output: `bin/reindeer`.
 - Cross-package deps: `toolbox.rust.versions.<rust>` ([rust](../rust/EGM.md)).
 - Build inputs: `pkg-config`, `openssl`.

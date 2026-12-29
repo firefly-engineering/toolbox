@@ -7,10 +7,10 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.jj-hunk`: `versions` = 0.4.1, 0.5.1; `default` = `0.5.1` (`_meta.default`).
+- Registry entry `toolbox.jj-hunk`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildRustPackage { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/jj-hunk`.
-- Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (default version pins Rust `1.95.0`).
+- Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (pin: see `data.json`).
 - Opts in to vendored patches: `cargoPatches = toolboxLib.resolvePatches ./. versionData` (empty when `patches` is absent).
 - `patches/` (no code): `patches/sigma-dev-0.4.1.patch`, used only by version 0.4.1.
 

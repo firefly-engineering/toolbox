@@ -7,10 +7,10 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.protoc-gen-go`: `versions` = 1.36.11, 1.36.12; `default` = `1.36.12`.
+- Registry entry `toolbox.protoc-gen-go`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildGoPackage { ...; subPackages = [ "cmd/protoc-gen-go" ]; }`.
 - Installs `bin/protoc-gen-go`.
-- Cross-package dependency: `toolbox.go.versions.${versionData.go}` (default pins Go 1.27.1).
+- Cross-package dependency: `toolbox.go.versions.${versionData.go}` (pin: see `data.json`).
 
 ## Invariants
 

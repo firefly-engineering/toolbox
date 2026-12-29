@@ -7,10 +7,10 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.nixfmt-tree`: `versions` = 2.5.0; `default` = `2.5.0` (version keys track treefmt).
+- Registry entry `toolbox.nixfmt-tree`; version keys track treefmt. Versions and default: see `data.json`.
 - Builder: custom `builders.default` returning `pkgs.symlinkJoin` over `toolbox.treefmt.versions.${versionData.treefmt}`.
 - Installs `bin/treefmt` wrapped (`makeBinaryWrapper`) with `nixfmt` on `PATH` and `--config-file <store treefmt.toml>`; config formats `*.nix` with `nixfmt`, `on-unmatched = "info"`.
-- Cross-package dependency: `toolbox.treefmt` (default pins treefmt 2.5.0).
+- Cross-package dependency: `toolbox.treefmt` (pin: see `data.json`).
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
 
 ## Invariants

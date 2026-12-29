@@ -9,7 +9,7 @@ Packages [Git LFS](https://git-lfs.com) from upstream prebuilt release archives 
 - `sourceRoot = "git-lfs-<version>"`.
 - Installs `$out/bin/git-lfs` (`meta.mainProgram = "git-lfs"`); `postInstall` installs man pages from `man/man1`, `man/man5`, `man/man7`.
 - Platforms: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
-- `data.json`: versions `3.8.0` (default), `3.7.1`.
+- Versions and default: see `data.json`.
 - No cross-package dependencies.
 
 ## Invariants

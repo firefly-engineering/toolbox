@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.nodejs`: `versions` = 24.14.0, 24.18.0, 24.20.0, 25.9.0, 26.1.0; `default` = `24.20.0`.
+- Registry entry `toolbox.nodejs`. Versions and default: see `data.json`.
 - Asset URL: `https://nodejs.org/dist/v${version}/node-v${version}-${platformKey}.tar.xz`.
 - Installs the tarball's `bin`, `lib`, `include`, `share` into `$out` (`bin/node`, `bin/npm`, `bin/npx`, ...).
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.

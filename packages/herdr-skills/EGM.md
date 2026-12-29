@@ -7,7 +7,7 @@ Packages Herdr's agent skill (`skills/herdr/` in [herdrdev/herdr](https://github
 - `default.nix`: `toolboxLib.buildSkillBundle { inherit pkgs; name = "herdr-skills"; dataPath = ./data.json; }`.
 - Output: plugin directory with a synthesized `.claude-plugin/plugin.json` (`{ name, skills }`) and the discovered skill directories; `passthru.skills` is the flattened one-folder-per-skill view.
 - Registry stamp `kind = "skill-bundle"`.
-- `data.json`: versions `0.9.3` (default, rev `7b116c05`), `0.9.0` (rev `b99002ac`); `_meta.releases` = herdr GitHub releases.
+- Versions and default: see `data.json`. `_meta.releases` = herdr GitHub releases.
 - No cross-package dependencies.
 
 ## Invariants

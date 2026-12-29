@@ -12,7 +12,7 @@ Packages [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/
   - `.claude-plugin/plugin.json`: `{ name, skills: [ "./skills/subagent-catalog" ] }`. It lists no agents, so installing the plugin enables none.
 - `passthru.catalog` (`agents/` + `catalog.json` only) and `passthru.cli` (the script as a package).
 - `subagent-catalog list [query] | show <name> | status | enable [-f] <name>... | disable <name>...`. It targets `<root>/.claude/agents/`, where root is `jj root`, else `git rev-parse --show-toplevel`, else the cwd.
-- `data.json`: version `1.0.4` (default). Upstream has no tags or releases; the version is `metadata.version` of upstream's `.claude-plugin/marketplace.json` at the pinned commit. `_meta.releases` points at the commit log.
+- Versions and default: see `data.json`. Upstream has no tags or releases; a version key is `metadata.version` of upstream's `.claude-plugin/marketplace.json` at the pinned commit. `_meta.releases` points at the commit log.
 - Consuming from home-manager: see "With home-manager (Claude Code subagents)" in the [README](../../README.md).
 
 ## Invariants
@@ -27,6 +27,6 @@ Packages [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/
 
 ## Verification
 - Run: `nix build --no-link .#voltagent-subagents.default`
-- Run: `jq length result/catalog.json` equals `ls result/agents | wc -l` (165 at `1.0.4`).
+- Run: `jq length result/catalog.json` equals `ls result/agents | wc -l`.
 - Run: in a scratch git repo, `<out>/skills/subagent-catalog/subagent-catalog enable code-reviewer`, then `status`, then `disable code-reviewer`.
 - Run: `nix flake check` (registry gate; pass the `devenv-root` override described in the Verification Checklist of `AGENTS.md`)

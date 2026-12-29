@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.ponytail-skills` (stamp `kind = "skill-bundle"`): `versions` = 4.10.3, 5.1.0; `default` = `5.1.0`.
+- Registry entry `toolbox.ponytail-skills` (stamp `kind = "skill-bundle"`). Versions and default: see `data.json`.
 - Builder: `toolboxLib.buildSkillBundle { inherit pkgs; name = "ponytail-skills"; dataPath = ./data.json; }`.
 - Output: a plugin directory (`.claude-plugin/plugin.json` + selected `skills/<name>/`), plus `passthru.skills`, a flattened one-folder-per-skill view.
 - `_meta.fromClaudePlugin`: absent, so it defaults to `false`.

@@ -7,10 +7,10 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.jj`: `versions` = 0.38.0 .. 0.46.0 (9 versions); `default` = `0.46.0` (`_meta.default`).
+- Registry entry `toolbox.jj`. Versions and default: see `data.json`.
 - Builder: `builders.default = toolboxLib.buildRustPackage { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/jj` (only the `jj` bin target, `--bin jj`), man pages under `share/man`, bash/fish/zsh completions.
-- Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (default version pins Rust `1.98.1`).
+- Cross-package dependency: `toolbox.rust.versions.${versionData.rust}` (pin: see `data.json`).
 
 ## Invariants
 

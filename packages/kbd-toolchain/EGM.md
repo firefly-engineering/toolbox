@@ -7,9 +7,8 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.kbd-toolchain` (stamp `kind = "toolchain"`, `components` per version): `versions` = 1; `default` = `1`.
+- Registry entry `toolbox.kbd-toolchain` (stamp `kind = "toolchain"`, `components` per version). Versions, default and component pins: see `data.json`.
 - Builder: `toolboxLib.buildToolchain { inherit toolbox pkgs; name = "kbd-toolchain"; dataPath = ./data.json; }`; no custom Nix logic.
-- Default composition: `qmk` 1.2.0, `qmk_hid` 0.1.13, `vitaly` 0.1.32.
 
 ## Invariants
 

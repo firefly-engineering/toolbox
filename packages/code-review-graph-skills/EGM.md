@@ -5,7 +5,7 @@ Skill bundle packaging code-review-graph's agent skills (`skills/*/SKILL.md`: re
 
 ## Interface
 - `default.nix`: `toolboxLib.buildSkillBundle { name = "code-review-graph-skills"; dataPath = ../code-review-graph/data.json; }`; stamp `kind = "skill-bundle"`.
-- Versions: those of [code-review-graph](../code-review-graph/EGM.md); currently `2.3.9` (default).
+- Versions and default: those of [code-review-graph](../code-review-graph/EGM.md); see `packages/code-review-graph/data.json`.
 - Output: `.claude-plugin/plugin.json` (synthesized `{ name, skills }`) plus the skill directories; `passthru.skills` is the flattened view.
 - The skills call the MCP tools of `code-review-graph serve`; register that server alongside them.
 
