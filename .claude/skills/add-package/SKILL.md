@@ -122,7 +122,19 @@ rather than hand-rolled.
 - The first two bullets above are handled for you by `buildPrebuiltBinary`; they
   only apply to a hand-written `stdenv.mkDerivation`.
 
-### 5. Finalize
+### 5. Write the contract
+
+Every directory under `packages/` needs an `EGM.md`, whether it holds a package,
+a toolchain or a skill bundle:
+
+- Write `packages/$0/EGM.md` in the shape of its siblings (Overview, Interface,
+  Invariants, Side Effects, Verification), describing what `default.nix` does.
+  Do not restate `data.json` values (versions, default, compositions,
+  cross-package pins): point at `data.json`.
+- Add one line for it to the index in `packages/EGM.md`, under the heading that
+  matches its registry `kind` (Packages, Toolchains or Skill bundles).
+
+### 6. Finalize
 
 - Create a jj change with message: `feat: add $0 <version>`
 - If adding to a toolchain, that's a separate jj change

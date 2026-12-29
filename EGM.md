@@ -25,7 +25,7 @@ The root holds two source files: `flake.nix` and `justfile`.
 ## Subdirectories & System Boundaries
 
 - lib: [./lib/EGM.md](./lib/EGM.md). `toolboxLib` holds the registry helpers (`readData`, `buildPackage`, `buildToolchain`, `mkStamp`, `registryOutputs`, …) and the per-shape builders (`buildPrebuiltBinary`, `buildRustPackage`, `buildGoPackage`, `buildUvApplication`, `buildSkillBundle`). It also defines the `checkRegistry` gate and the `registryManifest` serialiser.
-- packages: [./packages/EGM.md](./packages/EGM.md). 90 registry entries (70 packages, 14 toolchains, 6 skill bundles), each a `default.nix` plus, usually, a `data.json`.
+- packages: [./packages/EGM.md](./packages/EGM.md). The registry entries (packages, toolchains and skill bundles), each a `default.nix` plus, usually, a `data.json`.
 - docs: [./docs/EGM.md](./docs/EGM.md). The `toolbox-docs` Python generator. It turns `nix eval --json .#manifest` into the GitHub Pages site and never reads `packages/*/data.json`.
 - templates: [./templates/EGM.md](./templates/EGM.md). Downstream flake templates (`devshell`, `go`, `rust`) that consume `github:firefly-engineering/toolbox`'s public registry output.
 
