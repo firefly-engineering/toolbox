@@ -7,10 +7,14 @@ on:
 jobs:
   push:
     strategy:
+      # One system's failure must not cancel the other's push.
+      fail-fast: false
       matrix:
         include:
           - system: x86_64-linux
             runner: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+          - system: aarch64-linux
+            runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
