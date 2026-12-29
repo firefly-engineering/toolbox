@@ -7,9 +7,9 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.python-toolchain` (stamp `kind = "toolchain"`, `components` per version): `versions` = 1 .. 7; `default` = `7`.
+- Registry entry `toolbox.python-toolchain` (stamp `kind = "toolchain"`, `components` per version): `versions` = 1 .. 8; `default` = `8`.
 - Builder: `toolboxLib.buildToolchain { inherit toolbox pkgs; name = "python-toolchain"; dataPath = ./data.json; }`; no custom Nix logic.
-- Default composition: `python` 3.13.15, `uv` 0.13.0, `ruff` 0.17.0, `pytest` 9.1.1, `ty` 0.0.86.
+- Default composition: `python` 3.13.15, `uv` 0.14.0, `ruff` 0.17.8, `pytest` 9.1.1, `ty` 0.0.86.
 
 ## Invariants
 
