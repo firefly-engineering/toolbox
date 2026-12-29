@@ -1,7 +1,7 @@
 # bun-baseline
 
 ## Overview
-Packages Bun's baseline builds (no AVX2 requirement) for x86 hosts, from the same `oven-sh/bun` releases as [bun](../bun/EGM.md).
+Packages Bun's baseline builds (no AVX2 requirement) for x86_64-linux, from the same `oven-sh/bun` releases as [bun](../bun/EGM.md).
 
 ## Interface
 - `default.nix`: `builders.default = toolboxLib.buildPrebuiltBinary { pname = "bun-baseline"; binaries = [ "bun" ]; symlinks.bunx = "bun"; ... }`.
@@ -10,7 +10,7 @@ Packages Bun's baseline builds (no AVX2 requirement) for x86 hosts, from the sam
 - Platforms table: x86_64-linux (`linux-x64-baseline`) only.
 
 ## Invariants
-- Each version entry carries `<system>.sha256` for exactly the two x86 systems.
+- Each version entry carries `x86_64-linux.sha256` only.
 - The platforms table is the single declaration of support: it derives `meta.platforms`, so `availableVersions` filters the package out elsewhere instead of throwing.
 - Versions track [bun](../bun/EGM.md); keep the two in step.
 

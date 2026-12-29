@@ -8,7 +8,7 @@ Packages the Bun JavaScript runtime, bundler, test runner and package manager as
 - Versions and default: see `data.json`.
 - Installs `$out/bin/bun` and `$out/bin/bunx -> bun`.
 - Platforms table: x86_64-linux (`linux-x64`), aarch64-linux (`linux-aarch64`), aarch64-darwin (`darwin-aarch64`); asset `bun-<platform>.zip` under tag `bun-v<version>`, unpacked into `bun-<platform>/`.
-- Sibling: [bun-baseline](../bun-baseline/EGM.md) packages the non-AVX2 x86 builds of the same releases.
+- Sibling: [bun-baseline](../bun-baseline/EGM.md) packages the non-AVX2 x86_64-linux builds of the same releases.
 
 ## Invariants
 - Each version entry carries `<system>.sha256` for all three systems (raw zip hash).
