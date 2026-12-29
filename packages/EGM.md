@@ -2,7 +2,7 @@
 
 ## Overview
 
-One directory per registry entry. The root `flake.nix` auto-discovers every subdirectory with `builtins.readDir ./packages` and imports `packages/<name>/default.nix` with `{ pkgs, lib, toolbox, toolboxLib }`. Each import returns a stamped `{ versions; default; toolbox; }` entry: 70 packages, 14 toolchains and 6 skill bundles. Version metadata lives in each `data.json`; the Nix code reads it. See [lib](../lib/EGM.md) for the builders and [AGENTS.md](../AGENTS.md) for the data schema.
+One directory per registry entry. The root `flake.nix` auto-discovers every subdirectory with `builtins.readDir ./packages` and imports `packages/<name>/default.nix` with `{ pkgs, lib, toolbox, toolboxLib }`. Each import returns a stamped `{ versions; default; toolbox; }` entry: a package, a toolchain or a skill bundle. Version metadata lives in each `data.json`; the Nix code reads it. See [lib](../lib/EGM.md) for the builders and [AGENTS.md](../AGENTS.md) for the data schema.
 
 Package `EGM.md` files do not restate `data.json` values: not which versions exist, which is the default, or what the current or default version composes or pins. They point at `data.json` instead. Statements about behaviour tied to a fixed version ("from version X", "version X uses builder Y") are fine, as long as changing the default or adding a version cannot make them false.
 
@@ -18,6 +18,7 @@ Directories that hold no code and get no contract: `beadwork/patches/`, `jj-hunk
 - [beads-viewer](./beads-viewer/EGM.md) *(inactive)*: Packages beads_viewer (`bv`), a terminal UI for the Beads issue tracker, built from the tagged source `Dicklesworthstone/beads_viewer` with `toolboxLib.buildGoPackage`. Marked inactive (`_meta.inactive = true`).
 - [beadwork](./beadwork/EGM.md): Packages beadwork (`bw`), the git-native work tracker this repository itself uses, built from the tagged source `jallum/beadwork` with `toolboxLib.buildGoPackage`. Versions from 0.12.3 apply a vendored patch from the `sigma/beadwork` `tui` branch that adds a `bw-tui` binary.
 - [biome](./biome/EGM.md): Packages Biome (formatter and linter for web languages) as a prebuilt single binary from `biomejs/biome` GitHub releases.
+- [blood](./blood/EGM.md): Packages [Blood](https://blood-lang.org), a memory-safe systems language, from upstream's prebuilt release archives; a custom builder that rebuilds the standard library store on Linux.
 - [buck2](./buck2/EGM.md): Packages Meta's Buck2 build system as a prebuilt, zstd-compressed binary from `facebook/buck2` GitHub releases, and publishes the source commit each release tag points at.
 - [buck2-prelude](./buck2-prelude/EGM.md): Pins the Buck2 prelude (`facebook/buck2-prelude`) at specific commits. The derivation is the fetched source tree itself; there is no build step.
 - [bun](./bun/EGM.md): Packages the Bun JavaScript runtime, bundler, test runner and package manager as a prebuilt binary from `oven-sh/bun` GitHub releases.
@@ -28,6 +29,7 @@ Directories that hold no code and get no contract: `beadwork/patches/`, `jj-hunk
 - [code-review-graph](./code-review-graph/EGM.md): Packages code-review-graph, a tree-sitter code knowledge graph served to agents over MCP (`code-review-graph serve`, stdio) and driven from its CLI, built from upstream's `uv.lock` with `toolboxLib.buildUvApplication` (uv2nix). nixpkgs' python set is not used because its `tree-sitter-language-pack` is outside upstream's `<1` pin.
 - [delta](./delta/EGM.md): Packages [delta](https://github.com/dandavison/delta), a syntax-highlighting pager for git, diff and grep output. A hybrid package: prebuilt release tarballs where upstream ships them for the host system, a Rust source build otherwise. Custom builder (not `buildPrebuiltBinary`, because it dispatches per system between two build strategies).
 - [difftastic](./difftastic/EGM.md): Packages [difftastic](https://difftastic.wilfred.me.uk), a structural diff tool, from upstream prebuilt release archives via `toolboxLib.buildPrebuiltBinary` (`lib/prebuilt-binary.nix`).
+- [elan](./elan/EGM.md): Packages [elan](https://github.com/leanprover/elan), the Lean toolchain manager, built from source with nixpkgs' patches and without the `lean`/`lake` proxies.
 - [elephant-goldfish-model](./elephant-goldfish-model/EGM.md): Ships the [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) agent plugin as upstream's whole pinned source tree. Deliberately not a `buildSkillBundle`: EGM skills read `agents/`, `resources/` and `docs/` at run time and its Claude manifest wires subagents and a PreToolUse hook, so the checkout itself is the plugin directory (it carries `.claude-plugin/`, `.codex-plugin/` and a root `plugin.json`).
 - [entire](./entire/EGM.md): Packages the [Entire CLI](https://entire.io), which captures AI agent sessions as a searchable record alongside Git commits, from upstream prebuilt release archives via `toolboxLib.buildPrebuiltBinary`.
 - [foundry](./foundry/EGM.md): Packages [Foundry](https://getfoundry.sh/), the Ethereum development toolkit, from upstream prebuilt release archives via `toolboxLib.buildPrebuiltBinary`.
@@ -48,6 +50,8 @@ Directories that hold no code and get no contract: `beadwork/patches/`, `jj-hunk
 - [jq](./jq/EGM.md): `jq` JSON processor installed from upstream's static per-platform release binary via `toolboxLib.buildPrebuiltBinary`.
 - [jrsonnet](./jrsonnet/EGM.md): `jrsonnet` (Rust Jsonnet implementation) built from the `CertainLach/jrsonnet` tag via `toolboxLib.buildRustPackage`.
 - [just](./just/EGM.md): `just` command runner installed from upstream release tarballs via `toolboxLib.buildPrebuiltBinary`, with man page and completions.
+- [lean](./lean/EGM.md): Packages [Lean 4](https://github.com/leanprover/lean4), built from source by overriding nixpkgs' `lean4` recipe.
+- [mathlib](./mathlib/EGM.md): Packages [mathlib](https://github.com/leanprover-community/mathlib4), built from source with toolbox's pinned Lean through nixpkgs' `leanPackages` scope (its Lake build machinery and per-dependency recipes).
 - [mdbook](./mdbook/EGM.md): `mdbook` installed from upstream's prebuilt release tarballs via `toolboxLib.buildPrebuiltBinary`.
 - [mdbook-admonish](./mdbook-admonish/EGM.md): `mdbook-admonish` mdBook preprocessor built from the `tommilligan/mdbook-admonish` tag via `toolboxLib.buildRustPackage`.
 - [mdbook-footnote](./mdbook-footnote/EGM.md): `mdbook-footnote` mdBook preprocessor built from the `daviddrysdale/mdbook-footnote` tag via `toolboxLib.buildRustPackage`.
@@ -57,6 +61,8 @@ Directories that hold no code and get no contract: `beadwork/patches/`, `jj-hunk
 - [nix](./nix/EGM.md): The Nix package manager built from the `NixOS/nix` tag with meson on the LLVM stdenv; a custom `mkDerivation` with one builder variant per meson flag set.
 - [nixfmt-tree](./nixfmt-tree/EGM.md): Zero-setup Nix formatter: toolbox's pinned `treefmt` wrapped with nixpkgs `nixfmt` and a generated `treefmt.toml`; a custom `symlinkJoin` builder.
 - [nodejs](./nodejs/EGM.md): Node.js installed from the official nodejs.org per-platform binary tarball; a custom `mkDerivation` (whole toolchain tree, so not `buildPrebuiltBinary`).
+- [open-ontologies](./open-ontologies/EGM.md): Packages [open-ontologies](https://github.com/fabio-rovai/open-ontologies), an ontology engine and MCP server: prebuilt where upstream releases a binary, built from source elsewhere.
+- [open-ontologies-checkers](./open-ontologies-checkers/EGM.md): Packages open-ontologies' Lean proof checkers, built from source with the toolbox Lean. Source pin read from [open-ontologies](./open-ontologies/EGM.md)'s `data.json`.
 - [openspec](./openspec/EGM.md): OpenSpec CLI (pnpm/TypeScript) built from the `Fission-AI/OpenSpec` tag with `buildNpmPackage`, dependencies pinned by upstream's `pnpm-lock.yaml` through `fetchPnpmDeps`.
 - [platform-tools](./platform-tools/EGM.md): Solana `platform-tools` (sbpf rustc + LLVM for `cargo-build-sbf`) installed from prebuilt per-platform tarballs; a custom `mkDerivation` using `toolboxLib.unpackFlat`.
 - [pnpm](./pnpm/EGM.md): pnpm installed from its standalone per-platform release tarball; a custom `mkDerivation` using `toolboxLib.unpackFlat`, made a drop-in for nixpkgs' pnpm build helpers.
@@ -80,13 +86,16 @@ Directories that hold no code and get no contract: `beadwork/patches/`, `jj-hunk
 - [typescript](./typescript/EGM.md): Packages the TypeScript compiler from the npm registry. Three builder variants cover the JavaScript compiler (6.x), the TypeScript 7 native-preview channel (`tsgo`), and released TypeScript 7 (native Go `tsc`).
 - [uv](./uv/EGM.md): Packages [uv](https://github.com/astral-sh/uv), Astral's Python package and project manager, from upstream's prebuilt release tarballs.
 - [vitaly](./vitaly/EGM.md): Packages [vitaly](https://github.com/bskaplou/vitaly), a Vial-compatible CLI for QMK keyboards, built from source with the toolbox Rust toolchain.
+- [voltagent-subagents](./voltagent-subagents/EGM.md): Packages [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents), a catalog of Claude Code subagent definitions, as a plugin directory that enables none until chosen, with a `subagent-catalog` skill to enable them per project.
 - [yq](./yq/EGM.md): Packages [yq](https://mikefarah.gitbook.io/yq/) (mikefarah), the YAML/JSON/XML/CSV/TOML processor, from upstream's prebuilt release binaries.
 
 ### Toolchains
+- [blood-toolchain](./blood-toolchain/EGM.md): Blood toolchain (the `blood` compiler and its agent skill) assembled with `toolboxLib.buildToolchain`.
 - [buck2-toolchain](./buck2-toolchain/EGM.md): Toolchain meta-package bundling buck2 with reindeer (Buck2 BUILD-file generator for Cargo) via `toolboxLib.buildToolchain` (`symlinkJoin`).
 - [go-toolchain](./go-toolchain/EGM.md): A toolchain meta-package that bundles a pinned set of Go tools into one `symlinkJoin` via `toolboxLib.buildToolchain`. It contains no build logic of its own.
 - [js-toolchain](./js-toolchain/EGM.md): JavaScript toolchain (`nodejs`, `biome`, `bun`, `pnpm`) assembled with `toolboxLib.buildToolchain`.
 - [kbd-toolchain](./kbd-toolchain/EGM.md): Keyboard-firmware toolchain (`qmk`, `qmk_hid`, `vitaly`) assembled with `toolboxLib.buildToolchain`.
+- [lean-toolchain](./lean-toolchain/EGM.md): Lean toolchain (the Lean compiler, the elan version manager and, depending on the version, mathlib) assembled with `toolboxLib.buildToolchain`.
 - [llm-toolchain](./llm-toolchain/EGM.md): LLM/agent toolchain (CLIs, MCP servers and Claude Code skill bundles) assembled with `toolboxLib.buildToolchain`.
 - [mdbook-toolchain](./mdbook-toolchain/EGM.md): mdBook plus its preprocessors (admonish, mermaid, footnote, graphviz) assembled with `toolboxLib.buildToolchain`.
 - [nix-toolchain](./nix-toolchain/EGM.md): Nix editing toolchain (`nil` language server, `nixfmt-tree` formatter) assembled with `toolboxLib.buildToolchain`.
@@ -99,9 +108,11 @@ Directories that hold no code and get no contract: `beadwork/patches/`, `jj-hunk
 - [vcs-toolchain](./vcs-toolchain/EGM.md): Bundles version-control tooling: Jujutsu and its UIs, git and GitHub CLIs, diff viewers and review tools. A toolchain is a meta-package: each version is a `symlinkJoin` of pinned toolbox packages, with no build logic of its own.
 
 ### Skill bundles
+- [blood-skills](./blood-skills/EGM.md): Skill bundle packaging Blood's agent skill (`skills/blood/`: `SKILL.md`, references and examples) as a Claude Code plugin directory via `toolboxLib.buildSkillBundle`. It has no `data.json` of its own.
 - [caveman-skills](./caveman-skills/EGM.md): Skill bundle packaging Caveman's self-contained agent skills as a Claude Code plugin directory via `toolboxLib.buildSkillBundle`: the voice modes, terse commit and review skills, and the help card.
 - [code-review-graph-skills](./code-review-graph-skills/EGM.md): Skill bundle packaging code-review-graph's agent skills (`skills/*/SKILL.md`: review-pr, review-changes, explore-codebase, and others) as a Claude Code plugin directory via `toolboxLib.buildSkillBundle`. It has no `data.json` of its own.
 - [herdr-skills](./herdr-skills/EGM.md): Packages Herdr's agent skill (`skills/herdr/` in [herdrdev/herdr](https://github.com/herdrdev/herdr)) as a Claude Code plugin directory via `toolboxLib.buildSkillBundle` (`lib/skill-bundle.nix`). The skill teaches an agent to drive Herdr (workspaces, tabs, panes, neighbouring agents) from inside a Herdr-managed pane.
 - [mattpocock-skills](./mattpocock-skills/EGM.md): Matt Pocock's agent skills packaged as a Claude Code plugin directory via `toolboxLib.buildSkillBundle`, restricted to upstream's manifest.
+- [open-ontologies-skills](./open-ontologies-skills/EGM.md): Skill bundle packaging open-ontologies' agent skill (`skills/ontology-engineering/`) as a Claude Code plugin directory via `toolboxLib.buildSkillBundle`. It has no `data.json` of its own.
 - [ponytail-skills](./ponytail-skills/EGM.md): Ponytail agent skills (`ponytail` mode plus audit/review/debt/gain/help) packaged as a Claude Code plugin directory via `toolboxLib.buildSkillBundle`, without upstream's hooks.
 - [tuicr-skills](./tuicr-skills/EGM.md): Packages tuicr's agent skill (`skills/tuicr/`: `SKILL.md` plus the tmux/Zellij/Herdr wrapper scripts) as a Claude Code plugin directory. It has no `data.json` of its own: its source pin is read from [tuicr](./tuicr/EGM.md)'s `data.json`, so the skill always matches the tuicr binary of the same version.
