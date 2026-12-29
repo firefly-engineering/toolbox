@@ -7,7 +7,7 @@ Source: `default.nix` (builder) and `data.json` (version metadata).
 
 ## Interface
 
-- Registry entry `toolbox.just`: `versions` = 1.51.0, 1.54.0, 1.56.0, 1.58.0; `default` = `1.58.0` (`_meta.default`).
+- Registry entry `toolbox.just`: `versions` = 1.51.0, 1.54.0, 1.56.0, 1.58.0, 1.60.0; `default` = `1.60.0` (`_meta.default`).
 - Builder: `builders.default = toolboxLib.buildPrebuiltBinary { ... }` passed to `toolboxLib.buildPackage`.
 - Installs: `bin/just`, man page `just.1`, bash/fish/zsh completions.
 - Platforms: x86_64-linux, aarch64-linux, aarch64-darwin.
