@@ -1,7 +1,18 @@
 {
   "_meta": {
-    "default": "1.58.0",
+    "default": "1.60.0",
     "releases": "https://github.com/casey/just/releases"
+  },
+  "1.60.0": {
+    "x86_64-linux": {
+      "sha256": "sha256-yPDDxDpK1AYYV6SR3OI0J/KCjyTP8uu23Y2AJLp5oTE="
+    },
+    "aarch64-linux": {
+      "sha256": "sha256-D4fz+qC23kMW515ZlUPZARR2KZcCAVGRrQhYcEZhJco="
+    },
+    "aarch64-darwin": {
+      "sha256": "sha256-4QZwVASp2KYwk3hDdQO8MtXoHGCvsZSZbqgHnwk23r0="
+    }
   },
   "1.58.0": {
     "x86_64-linux": {
