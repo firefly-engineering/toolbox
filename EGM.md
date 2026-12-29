@@ -42,7 +42,7 @@ The root holds two source files: `flake.nix` and `justfile`.
 
 - Evaluation is offline, except `buildUvApplication`'s hash-pinned `builtins.fetchTarball` (uv2nix reads `uv.lock` at eval time).
 - Builds fetch only through fixed-output derivations: GitHub archives, release assets, PyPI, npm/pnpm/cargo/Go dependency stores.
-- CI (`.github/workflows/`): `check.yml` gates `nix flake check`. `cachix.yml` runs on `x86_64-linux` only, so it pushes no aarch64 builds. It runs `nix-fast-build --skip-cached` with `accept-flake-config = true`, and builds and pushes what the `firefly-toolbox` Cachix cache is missing from `packages.<system>` and `devShells.<system>`. `docs.yml` evaluates the manifest, runs the docs tests and publishes `docs/_site`.
+- CI (`.github/workflows/`): `check.yml` gates `nix flake check`. `cachix.yml` runs on `x86_64-linux` and `aarch64-linux`, so it pushes no `aarch64-darwin` builds. It runs `nix-fast-build --skip-cached` with `accept-flake-config = true`, and builds and pushes what the `firefly-toolbox` Cachix cache is missing from `packages.<system>`, `devShells.<system>` and `integrationChecks.<system>`. `docs.yml` evaluates the manifest, runs the docs tests and publishes `docs/_site`.
 - `justfile` recipes `build-packages`, `build-devshell`, `push-packages`, `push-devshell` and `push` build every package and the dev shell, and push both to Cachix.
 
 ## System Verification
