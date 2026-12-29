@@ -1,7 +1,12 @@
 {
   "_meta": {
-    "default": "0.13.0",
+    "default": "0.14.0",
     "releases": "https://github.com/astral-sh/uv/releases"
+  },
+  "0.14.0": {
+    "x86_64-linux": { "sha256": "sha256-XvCZQ0h1qckXjbTG0Fi4KfmwYZqvkljuON7ISKzCFrk=" },
+    "aarch64-linux": { "sha256": "sha256-jAL67Y7KH7qZGUqe5WxHlf942JS7KFWcwomCV9eoj+8=" },
+    "aarch64-darwin": { "sha256": "sha256-nymj8ir/dxy1aV614/d+NZF35tCeoCeLCqOSjsa2P7E=" }
   },
   "0.13.0": {
     "x86_64-linux": { "sha256": "sha256-FGjr1aVUESGDfFooF7mXK6YJD6bKo9FCYghQpH+3UVQ=" },
