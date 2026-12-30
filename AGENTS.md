@@ -675,11 +675,11 @@ Once you've identified that a newer version exists:
 3. Update `_meta.default` to the new version.
 4. Test the build and verify the binary.
 
-## Binary Cache (Cachix)
+## Binary Caches
 
-Toolbox packages are cached on [Cachix](https://app.cachix.org/cache/firefly-toolbox) (`firefly-toolbox`). The flake's `nixConfig` automatically configures downstream consumers to use this cache.
+Toolbox packages are cached on [Cachix](https://app.cachix.org/cache/firefly-toolbox) (`firefly-toolbox`) and on the organisation's own [nix-cache](https://github.com/firefly-engineering/nix-cache) (`nix-cache.firefly.engineering`). The flake's `nixConfig` automatically configures downstream consumers to use both. `cachix.yml` pushes to both on every push to `main`.
 
-### Pushing all packages to the cache
+### Pushing all packages to Cachix by hand
 
 ```bash
 nix build --no-link --print-out-paths --impure --expr '

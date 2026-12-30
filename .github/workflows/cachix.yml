@@ -1,4 +1,4 @@
-name: Push to Cachix
+name: Push to the binary caches
 
 on:
   push:
@@ -64,7 +64,7 @@ jobs:
           # check which cannot see it.
           #
           # Accept the flake's own configuration rather than restating the URL
-          # and key here, so there is still one place that declares the cache.
+          # and key here, so there is still one place that declares the caches.
           NIX_CONFIG: "accept-flake-config = true"
         run: |
           printf '%s' "$PWD" > .devenv-root
@@ -101,3 +101,42 @@ jobs:
             --skip-cached --no-nom --no-link \
             --cachix-cache firefly-toolbox \
             --flake ".#integrationChecks.${{ matrix.system }}"
+
+      # The organisation's own cache (nix-cache) keeps only what the roots of
+      # recent pushes reach, so a push names every output of this system, not
+      # just the ones built above. `nix copy` reads them from the local store:
+      # this fetches what --skip-cached left in the substituters, which is the
+      # full-registry download the steps above avoid.
+      - name: Fetch every output
+        id: outputs
+        env:
+          # symlinkJoin, which the toolchains are, refuses substitution by
+          # default: without the override they are rebuilt here on every run.
+          NIX_CONFIG: |
+            accept-flake-config = true
+            always-allow-substitutes = true
+          SYSTEM: ${{ matrix.system }}
+        run: |
+          # One installable per line, `^*` for all outputs. The canned shells
+          # stand for their inputDerivation, as above.
+          for set in packages devShells integrationChecks; do
+            nix eval --raw ".#$set.$SYSTEM" --apply "attrs: builtins.concatStringsSep \"\" (map (name:
+              \".#$set.$SYSTEM.\" + name
+              + (if \"$set\" == \"devShells\" && name != \"default\" then \".inputDerivation\" else \"\")
+              + \"^*\\n\") (builtins.attrNames attrs))"
+          done > "$RUNNER_TEMP/installables"
+
+          xargs nix build --no-link --print-out-paths --impure \
+            --override-input devenv-root "file+file://$PWD/.devenv-root" \
+            < "$RUNNER_TEMP/installables" > "$RUNNER_TEMP/paths"
+
+          { echo 'paths<<EOF'; sort -u "$RUNNER_TEMP/paths"; echo EOF; } >> "$GITHUB_OUTPUT"
+
+      # The secrets are listed in nix-cache's docs/cache.md.
+      - uses: firefly-engineering/nix-cache@main
+        with:
+          paths: ${{ steps.outputs.outputs.paths }}
+          require-paths: "true"
+          access-key-id: ${{ secrets.NIX_CACHE_PUSH_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.NIX_CACHE_PUSH_SECRET_ACCESS_KEY }}
+          signing-key: ${{ secrets.NIX_CACHE_SIGNING_KEY }}
