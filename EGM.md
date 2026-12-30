@@ -42,7 +42,7 @@ The root holds two source files: `flake.nix` and `justfile`.
 
 - Evaluation is offline, except `buildUvApplication`'s hash-pinned `builtins.fetchTarball` (uv2nix reads `uv.lock` at eval time).
 - Builds fetch only through fixed-output derivations: GitHub archives, release assets, PyPI, npm/pnpm/cargo/Go dependency stores.
-- CI (`.github/workflows/`): `check.yml` gates `nix flake check`. `cachix.yml` runs on `x86_64-linux` and `aarch64-linux`, so it pushes no `aarch64-darwin` builds. It runs `nix-fast-build --skip-cached` with `accept-flake-config = true`, and builds and pushes what the `firefly-toolbox` Cachix cache is missing from `packages.<system>`, `devShells.<system>` and `integrationChecks.<system>`. It then fetches every one of those outputs and pushes them all to the organisation's [nix-cache](https://github.com/firefly-engineering/nix-cache), which keeps only what recent pushes name. `docs.yml` evaluates the manifest, runs the docs tests and publishes `docs/_site`.
+- CI (`.github/workflows/`): `check.yml` gates `nix flake check` and the tests of `.github/scripts/`. `cachix.yml` runs on `x86_64-linux` and `aarch64-linux`, so it pushes no `aarch64-darwin` builds. It runs `nix-fast-build --skip-cached` with `accept-flake-config = true`, and builds and pushes what the `firefly-toolbox` Cachix cache is missing from `packages.<system>`, `devShells.<system>` and `integrationChecks.<system>`. Only output closures are pushed, never build-only paths. It then fetches every one of those outputs and pushes them all to the organisation's [nix-cache](https://github.com/firefly-engineering/nix-cache), which keeps only what recent pushes name. Last, it walks every evaluated output's closure with `.github/scripts/cache_gaps.py`, rebuilds and pushes to Cachix what no substituter has, and fails if anything is still missing. `docs.yml` evaluates the manifest, runs the docs tests and publishes `docs/_site`.
 - `justfile` recipes `build-packages`, `build-devshell`, `push-packages`, `push-devshell` and `push` build every package and the dev shell, and push both to Cachix.
 
 ## System Verification
@@ -55,5 +55,6 @@ The root holds two source files: `flake.nix` and `justfile`.
   ```
 
 - Per package: `nix build --no-link .#<pkg>.default`.
+- CI scripts: `python3 -m unittest discover .github/scripts`.
 - Docs: `pip install docs/[dev] && pytest docs/tests/ -v`.
 - Do not add `--all-systems`. The check derivation is native, and the cross-system coverage comes from evaluation.
