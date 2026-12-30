@@ -58,6 +58,7 @@ jobs:
       # the common case: a version bump adds one package, and this no longer
       # drags the other 78 through the network to notice.
       - name: Build and push what the binary cache is missing
+        id: build
         env:
           # The flake declares firefly-toolbox as a substituter in `nixConfig`
           # for downstream consumers. The previous command reached the registry
@@ -79,7 +80,7 @@ jobs:
           printf '%s' "$PWD" > .devenv-root
 
           # Build and push what is missing from the attributes the given flags
-          # select, and record everything they evaluate to for the last step:
+          # select, and record everything they evaluate to for the later steps:
           # nix-fast-build does not report the outputs it skips.
           #
           # --inputs-from . resolves nixpkgs to this flake's pinned input
@@ -117,50 +118,12 @@ jobs:
           # skips a check whose inputs have not changed since it last passed.
           push_missing --flake ".#integrationChecks.${{ matrix.system }}"
 
-      # The organisation's own cache (nix-cache) keeps only what the roots of
-      # recent pushes reach, so a push names every output of this system, not
-      # just the ones built above. `nix copy` reads them from the local store:
-      # this fetches what --skip-cached left in the substituters, which is the
-      # full-registry download the steps above avoid.
-      - name: Fetch every output
-        id: outputs
-        env:
-          # symlinkJoin, which the toolchains are, refuses substitution by
-          # default: without the override they are rebuilt here on every run.
-          NIX_CONFIG: |
-            accept-flake-config = true
-            always-allow-substitutes = true
-          SYSTEM: ${{ matrix.system }}
-        run: |
-          # One installable per line, `^*` for all outputs. The shells stand
-          # for their inputDerivation, as above.
-          for set in packages devShells integrationChecks; do
-            nix eval --raw ".#$set.$SYSTEM" --apply "attrs: builtins.concatStringsSep \"\" (map (name:
-              \".#$set.$SYSTEM.\" + name
-              + (if \"$set\" == \"devShells\" then \".inputDerivation\" else \"\")
-              + \"^*\\n\") (builtins.attrNames attrs))"
-          done > "$RUNNER_TEMP/installables"
-
-          xargs nix build --no-link --print-out-paths --impure \
-            --override-input devenv-root "file+file://$PWD/.devenv-root" \
-            < "$RUNNER_TEMP/installables" > "$RUNNER_TEMP/paths"
-
-          { echo 'paths<<EOF'; sort -u "$RUNNER_TEMP/paths"; echo EOF; } >> "$GITHUB_OUTPUT"
-
-      # The secrets are listed in nix-cache's docs/cache.md.
-      - uses: firefly-engineering/nix-cache@main
-        with:
-          paths: ${{ steps.outputs.outputs.paths }}
-          require-paths: "true"
-          access-key-id: ${{ secrets.NIX_CACHE_PUSH_ACCESS_KEY_ID }}
-          secret-access-key: ${{ secrets.NIX_CACHE_PUSH_SECRET_ACCESS_KEY }}
-          signing-key: ${{ secrets.NIX_CACHE_SIGNING_KEY }}
-
       # The Cachix push can pass with outputs missing: --skip-cached believes a
       # narinfo the CDN still serves for a collected path, it does not look at
       # an output's references, and the Cachix daemon's upload failures do not
-      # fail the build. Once both caches are pushed, ask them again, repair
-      # once, and fail on what is still missing.
+      # fail the build. Ask the caches again, repair once, and fail on what is
+      # still missing. This comes before the nix-cache push, which needs every
+      # output to be in a substituter or in the local store.
       - name: Check that every output can be substituted
         run: |
           # What a consumer has: the caches flake.nix declares, and Nix's own.
@@ -191,3 +154,43 @@ jobs:
               exit 1
             fi
           fi
+
+      # The organisation's own cache (nix-cache) keeps only what the roots of
+      # recent pushes reach, so a push names every output of this system, not
+      # just the ones built above. Their paths come from the evaluation, so
+      # nothing is downloaded here: the push action records those whose closure
+      # its cache already holds, and itself fetches the others that are not in
+      # the local store from the substituters before copying them.
+      #
+      # A failed check above does not skip this push, though the push fails too
+      # if an output is in no substituter and not in the local store.
+      - name: List every output
+        id: outputs
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          jq -rs '[.[].outputs[]] | unique[]' "$RUNNER_TEMP/evaluated.jsonl" \
+            > "$RUNNER_TEMP/paths"
+          { echo 'paths<<EOF'; cat "$RUNNER_TEMP/paths"; echo EOF; } >> "$GITHUB_OUTPUT"
+
+          # The push action runs outside the flake, so it is told of the
+          # caches flake.nix declares: an output's references may be in either.
+          {
+            echo 'nix-config<<EOF'
+            for setting in extra-substituters extra-trusted-public-keys; do
+              value=$(nix eval --raw --file flake.nix "nixConfig.$setting" --apply toString)
+              echo "$setting = $value"
+            done
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+
+      # The secrets are listed in nix-cache's docs/cache.md.
+      - uses: firefly-engineering/nix-cache@main
+        if: ${{ !cancelled() && steps.outputs.outcome == 'success' }}
+        env:
+          NIX_CONFIG: ${{ steps.outputs.outputs.nix-config }}
+        with:
+          paths: ${{ steps.outputs.outputs.paths }}
+          require-paths: "true"
+          access-key-id: ${{ secrets.NIX_CACHE_PUSH_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.NIX_CACHE_PUSH_SECRET_ACCESS_KEY }}
+          signing-key: ${{ secrets.NIX_CACHE_SIGNING_KEY }}
