@@ -9,7 +9,7 @@ Toolbox is a self-contained, data-driven Nix package registry for [turnkey](http
 The root holds two source files: `flake.nix` and `justfile`.
 
 - Inputs: `nix-pins` (owns `nixpkgs`), `devenv`, `devenv-root` (a `file+file:///dev/null` placeholder that callers override), `teller`, and `pyproject-nix` / `uv2nix` / `pyproject-build-systems` (used only by `buildUvApplication`).
-- `nixConfig` declares the `firefly-toolbox.cachix.org` substituter and its public key for downstream consumers.
+- `nixConfig` declares the `firefly-toolbox.cachix.org` and `nix-cache.firefly.engineering` substituters and their public keys for downstream consumers.
 - Systems: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`. `x86_64-darwin` is absent on purpose, because nixpkgs 26.11 dropped it.
 - Outputs:
   - `registry.<system>.<pkg>`: the stamped `{ versions; default; toolbox; }` entry from `import ./packages/<pkg> { pkgs, lib, toolbox, toolboxLib }`, for every directory under `packages/`.
@@ -42,7 +42,7 @@ The root holds two source files: `flake.nix` and `justfile`.
 
 - Evaluation is offline, except `buildUvApplication`'s hash-pinned `builtins.fetchTarball` (uv2nix reads `uv.lock` at eval time).
 - Builds fetch only through fixed-output derivations: GitHub archives, release assets, PyPI, npm/pnpm/cargo/Go dependency stores.
-- CI (`.github/workflows/`): `check.yml` gates `nix flake check`. `cachix.yml` runs on `x86_64-linux` and `aarch64-linux`, so it pushes no `aarch64-darwin` builds. It runs `nix-fast-build --skip-cached` with `accept-flake-config = true`, and builds and pushes what the `firefly-toolbox` Cachix cache is missing from `packages.<system>`, `devShells.<system>` and `integrationChecks.<system>`. `docs.yml` evaluates the manifest, runs the docs tests and publishes `docs/_site`.
+- CI (`.github/workflows/`): `check.yml` gates `nix flake check`. `cachix.yml` runs on `x86_64-linux` and `aarch64-linux`, so it pushes no `aarch64-darwin` builds. It runs `nix-fast-build --skip-cached` with `accept-flake-config = true`, and builds and pushes what the `firefly-toolbox` Cachix cache is missing from `packages.<system>`, `devShells.<system>` and `integrationChecks.<system>`. It then fetches every one of those outputs and pushes them all to the organisation's [nix-cache](https://github.com/firefly-engineering/nix-cache), which keeps only what recent pushes name. `docs.yml` evaluates the manifest, runs the docs tests and publishes `docs/_site`.
 - `justfile` recipes `build-packages`, `build-devshell`, `push-packages`, `push-devshell` and `push` build every package and the dev shell, and push both to Cachix.
 
 ## System Verification

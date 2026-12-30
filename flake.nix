@@ -2,9 +2,13 @@
   description = "Toolbox: self-contained package registry for turnkey";
 
   nixConfig = {
-    extra-substituters = [ "https://firefly-toolbox.cachix.org" ];
+    extra-substituters = [
+      "https://firefly-toolbox.cachix.org"
+      "https://nix-cache.firefly.engineering"
+    ];
     extra-trusted-public-keys = [
       "firefly-toolbox.cachix.org-1:4RgCoc0+CS7QhRarG109VmWlnlYi+rQ5JYrCsRP5aK8="
+      "nix-cache.firefly.engineering-1:1fSDm8pYmZv1D3Lh01rjH98hF1cXShcpRJwyLa2FDLQ="
     ];
   };
 
