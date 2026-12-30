@@ -33,6 +33,15 @@ jobs:
         with:
           name: firefly-toolbox
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          # Installs the substituter and the token, but pushes nothing itself.
+          # Its post-build hook uploads every path the job builds, including
+          # the source tarballs and vendored crates no output refers to. Those
+          # were 8.4 of the 17.5 GB that adding aarch64-linux pushed, and
+          # Cachix makes room by deleting the least recently used paths: the
+          # x86_64-linux outputs went. nix-fast-build pushes each output's
+          # closure, which is all a consumer downloads.
+          # https://github.com/firefly-engineering/toolbox/issues/32
+          skipPush: true
 
       # `nix build ... | cachix push` needs every output present *locally*,
       # because cachix reads NARs out of the local store. A runner starts with
@@ -69,38 +78,44 @@ jobs:
         run: |
           printf '%s' "$PWD" > .devenv-root
 
+          # Build and push what is missing from the attributes the given flags
+          # select, and record everything they evaluate to for the last step:
+          # nix-fast-build does not report the outputs it skips.
+          #
           # --inputs-from . resolves nixpkgs to this flake's pinned input
           # rather than the ambient registry.
-          nix run --inputs-from . nixpkgs#nix-fast-build -- \
-            --skip-cached --no-nom --no-link \
-            --cachix-cache firefly-toolbox \
-            --flake ".#packages.${{ matrix.system }}"
-
-          # devenv needs the working directory passed in, same as the
-          # justfile's build-devshell recipe.
-          nix run --inputs-from . nixpkgs#nix-fast-build -- \
-            --skip-cached --no-nom --no-link \
-            --cachix-cache firefly-toolbox \
-            --impure \
-            --override-input devenv-root "file+file://$PWD/.devenv-root" \
-            --flake ".#devShells.${{ matrix.system }}.default"
-
-          # The canned shells are plain mkShell, whose own derivation refuses
-          # to build; what consumers build is their inputDerivation.
-          for kind in base go python rust typescript; do
+          push_missing() {
             nix run --inputs-from . nixpkgs#nix-fast-build -- \
               --skip-cached --no-nom --no-link \
               --cachix-cache firefly-toolbox \
+              "$@"
+            nix run --inputs-from . nixpkgs#nix-eval-jobs -- \
+              --force-recurse --workers 2 --max-memory-size 4096 \
+              "$@" >> "$RUNNER_TEMP/evaluated.jsonl"
+          }
+
+          push_missing --flake ".#packages.${{ matrix.system }}"
+
+          # What consumers of a shell build is its inputDerivation: it refers
+          # to the shell's inputs, which the shell's own output need not do,
+          # and a plain mkShell refuses to build at all.
+          #
+          # devenv needs the working directory passed in, same as the
+          # justfile's build-devshell recipe.
+          push_missing \
+            --impure \
+            --override-input devenv-root "file+file://$PWD/.devenv-root" \
+            --flake ".#devShells.${{ matrix.system }}.default.inputDerivation"
+
+          for kind in base go python rust typescript; do
+            push_missing \
               --flake ".#devShells.${{ matrix.system }}.$kind.inputDerivation"
           done
 
           # Integration checks build the toolchains above, so they run here
           # rather than in check.yml's `nix flake check`. --skip-cached also
           # skips a check whose inputs have not changed since it last passed.
-          nix run --inputs-from . nixpkgs#nix-fast-build -- \
-            --skip-cached --no-nom --no-link \
-            --cachix-cache firefly-toolbox \
-            --flake ".#integrationChecks.${{ matrix.system }}"
+          push_missing --flake ".#integrationChecks.${{ matrix.system }}"
 
       # The organisation's own cache (nix-cache) keeps only what the roots of
       # recent pushes reach, so a push names every output of this system, not
@@ -117,12 +132,12 @@ jobs:
             always-allow-substitutes = true
           SYSTEM: ${{ matrix.system }}
         run: |
-          # One installable per line, `^*` for all outputs. The canned shells
-          # stand for their inputDerivation, as above.
+          # One installable per line, `^*` for all outputs. The shells stand
+          # for their inputDerivation, as above.
           for set in packages devShells integrationChecks; do
             nix eval --raw ".#$set.$SYSTEM" --apply "attrs: builtins.concatStringsSep \"\" (map (name:
               \".#$set.$SYSTEM.\" + name
-              + (if \"$set\" == \"devShells\" && name != \"default\" then \".inputDerivation\" else \"\")
+              + (if \"$set\" == \"devShells\" then \".inputDerivation\" else \"\")
               + \"^*\\n\") (builtins.attrNames attrs))"
           done > "$RUNNER_TEMP/installables"
 
@@ -140,3 +155,39 @@ jobs:
           access-key-id: ${{ secrets.NIX_CACHE_PUSH_ACCESS_KEY_ID }}
           secret-access-key: ${{ secrets.NIX_CACHE_PUSH_SECRET_ACCESS_KEY }}
           signing-key: ${{ secrets.NIX_CACHE_SIGNING_KEY }}
+
+      # The Cachix push can pass with outputs missing: --skip-cached believes a
+      # narinfo the CDN still serves for a collected path, it does not look at
+      # an output's references, and the Cachix daemon's upload failures do not
+      # fail the build. Once both caches are pushed, ask them again, repair
+      # once, and fail on what is still missing.
+      - name: Check that every output can be substituted
+        run: |
+          # What a consumer has: the caches flake.nix declares, and Nix's own.
+          # An output that any of them serves is not a gap.
+          caches=$(nix eval --raw --file flake.nix nixConfig.extra-substituters --apply toString)
+          substituters=()
+          for url in $caches https://cache.nixos.org; do
+            substituters+=(--substituter "$url")
+          done
+
+          list_gaps() {
+            python3 .github/scripts/cache_gaps.py \
+              "${substituters[@]}" \
+              "$RUNNER_TEMP/evaluated.jsonl" > "$RUNNER_TEMP/gaps"
+          }
+
+          list_gaps
+          if [ -s "$RUNNER_TEMP/gaps" ]; then
+            # Rebuilds what cannot be substituted. cachix push uploads the
+            # paths of the closures that the cache lacks.
+            nix build --stdin --no-link --print-out-paths --fallback \
+              < "$RUNNER_TEMP/gaps" > "$RUNNER_TEMP/rebuilt"
+            cachix push firefly-toolbox < "$RUNNER_TEMP/rebuilt"
+
+            list_gaps
+            if [ -s "$RUNNER_TEMP/gaps" ]; then
+              echo "::error::$(wc -l < "$RUNNER_TEMP/gaps") derivations are not substitutable after the push. If they were just pushed, the Cachix account is probably over its storage limit and collecting them."
+              exit 1
+            fi
+          fi

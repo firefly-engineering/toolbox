@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Test the CI scripts
+        run: python3 -m unittest discover .github/scripts
+
       # Stays on the Determinate installer even though this job only evaluates,
       # because nix-installer-action installs *Determinate* Nix and its parallel
       # evaluator is worth more here than the slower install. Measured on this
