@@ -16,6 +16,14 @@ jobs:
           - system: aarch64-linux
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
+    # One push of a system at a time: each decides what to build before it
+    # builds, so overlapping pushes all rebuild what is missing. The next one
+    # waits, and finds what this one pushed. Of several that wait, GitHub keeps
+    # only the one queued last.
+    # https://github.com/firefly-engineering/toolbox/issues/39
+    concurrency:
+      group: cachix-${{ matrix.system }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
 
@@ -79,6 +87,19 @@ jobs:
         run: |
           printf '%s' "$PWD" > .devenv-root
 
+          # All building, the repair of the next step included, stops 4 hours
+          # from now and says what was in flight. The job is cancelled at 6,
+          # and pushing a whole system to nix-cache needs the rest. The longest
+          # build, lean4-mathlib, takes 3 on two cores. A registry that has to
+          # be rebuilt entirely takes more than 4: this step then fails, nothing
+          # goes to nix-cache, and running the job again skips what this one
+          # pushed to Cachix.
+          deadline=$(($(date +%s) + 4 * 60 * 60))
+          echo "BUILD_DEADLINE=$deadline" >> "$GITHUB_ENV"
+          run_until_deadline() {
+            python3 .github/scripts/run_until.py --deadline "$deadline" -- "$@"
+          }
+
           # Build and push what is missing from the attributes the given flags
           # select, and record everything they evaluate to for the later steps:
           # nix-fast-build does not report the outputs it skips.
@@ -86,11 +107,13 @@ jobs:
           # --inputs-from . resolves nixpkgs to this flake's pinned input
           # rather than the ambient registry.
           push_missing() {
-            nix run --inputs-from . nixpkgs#nix-fast-build -- \
+            run_until_deadline \
+              nix run --inputs-from . nixpkgs#nix-fast-build -- \
               --skip-cached --no-nom --no-link \
               --cachix-cache firefly-toolbox \
               "$@"
-            nix run --inputs-from . nixpkgs#nix-eval-jobs -- \
+            run_until_deadline \
+              nix run --inputs-from . nixpkgs#nix-eval-jobs -- \
               --force-recurse --workers 2 --max-memory-size 4096 \
               "$@" >> "$RUNNER_TEMP/evaluated.jsonl"
           }
@@ -144,7 +167,8 @@ jobs:
           if [ -s "$RUNNER_TEMP/gaps" ]; then
             # Rebuilds what cannot be substituted. cachix push uploads the
             # paths of the closures that the cache lacks.
-            nix build --stdin --no-link --print-out-paths --fallback \
+            python3 .github/scripts/run_until.py --deadline "$BUILD_DEADLINE" -- \
+              nix build --stdin --no-link --print-out-paths --fallback \
               < "$RUNNER_TEMP/gaps" > "$RUNNER_TEMP/rebuilt"
             cachix push firefly-toolbox < "$RUNNER_TEMP/rebuilt"
 
